@@ -1,0 +1,3 @@
+# Preserve the bytes of order files and text assets when cloning on any OS.
+* text=auto eol=lf
+*.png binary

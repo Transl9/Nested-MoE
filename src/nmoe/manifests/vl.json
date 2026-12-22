@@ -1,0 +1,254 @@
+{
+  "LICENSE": {
+    "size": 11358,
+    "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+  },
+  "NOTICE": {
+    "size": 488,
+    "sha256": "288f88c876d6af0372b2bb264f54af671397ead4dc54f002da486c7216658135"
+  },
+  "chat_template.json": {
+    "size": 5410,
+    "sha256": "efad756db13feb8e8c5fe1341713bf18b82e91916b978d36b7c043f2b1bedf5f"
+  },
+  "config.json": {
+    "size": 1695,
+    "sha256": "ca0a12c3aa234683e295ece3ad126ecae7e7bb8ff4f94e891c05157d1cbe60ea"
+  },
+  "expert_order.json": {
+    "size": 19480,
+    "sha256": "9594fbff5562b299ef755ac22d282a89261fa51dd2e2b48b1d181f0cd6039dbc"
+  },
+  "generation_config.json": {
+    "size": 243,
+    "sha256": "83d98eb3d26c84ba8bbe8ec7017f6913985c61a61ee256ac51b6446f36958431"
+  },
+  "merges.txt": {
+    "size": 1671839,
+    "sha256": "599bab54075088774b1733fde865d5bd747cbcc7a547c5bc12610e874e26f5e3"
+  },
+  "model.safetensors.index.json": {
+    "size": 67842,
+    "sha256": "ca2ebde8922e086625a7499887fa45a9527fc6837b6d9cdbac3922cd51340c1e"
+  },
+  "preprocessor_config.json": {
+    "size": 337,
+    "sha256": "61aa5c4b7810a80153be4ce797d97b25a15a4a56904ee3b26d451825542d8d37"
+  },
+  "tokenizer.json": {
+    "size": 7032403,
+    "sha256": "a5d85b6dcc535e6b93115a9ef287e6132fdbf30270da6218194ba742261173c7"
+  },
+  "tokenizer_config.json": {
+    "size": 10782,
+    "sha256": "017b2ef25ca92e78d412f0913f862bc34042f601cf0d142e570ce897ad8a9de4"
+  },
+  "video_preprocessor_config.json": {
+    "size": 385,
+    "sha256": "7768af27c1fafa9cc9011c1dc20067e03f8915e03b63504550e11d5066986d13"
+  },
+  "vocab.json": {
+    "size": 2776833,
+    "sha256": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+  },
+  "model-layer00.safetensors": {
+    "size": 1246242736,
+    "sha256": "cf956447364f34b9f6938b394f57b69adf8771284bb120542fd028ad9421df49"
+  },
+  "model-layer01.safetensors": {
+    "size": 1246242736,
+    "sha256": "fd2d6c7b706ae9cde964bf660d302a74812b5151f59d797a4996369f5156d0cd"
+  },
+  "model-layer02.safetensors": {
+    "size": 1246242736,
+    "sha256": "9c126e495cd2b7f21d9863c6c749d8683c7c0bb5264b56f3a00e2c2685f284eb"
+  },
+  "model-layer03.safetensors": {
+    "size": 1246242736,
+    "sha256": "6c3c1f0de3754721d651e851aeb56272bbcdd6373fe2cd55d5671b76874c18fb"
+  },
+  "model-layer04.safetensors": {
+    "size": 1246242736,
+    "sha256": "45113b01edd5195725c3703e1b36ce13055a67ede34a1166719a4a070d1b5f46"
+  },
+  "model-layer05.safetensors": {
+    "size": 1246242736,
+    "sha256": "cc93ac0147a78aa7cb100ed1d363acf5545e7a26fec51d3834186f3a1bc65ef8"
+  },
+  "model-layer06.safetensors": {
+    "size": 1246242736,
+    "sha256": "de964610258d2e1241818417dd595205e06aef9babe8be0e38d8b2fd2c245018"
+  },
+  "model-layer07.safetensors": {
+    "size": 1246242736,
+    "sha256": "74dd2ff2745e03d00714fd9342e44c958920157ab0e06c045958bc6563ee2bb2"
+  },
+  "model-layer08.safetensors": {
+    "size": 1246242736,
+    "sha256": "fd26373b11da201a120b32cab828a3543c0e47725f9d53c7e13dd58421ae5238"
+  },
+  "model-layer09.safetensors": {
+    "size": 1246242736,
+    "sha256": "267bb86dac81383feb81a3dd492f2508de8261d0d8668452fe9d1f007585b57f"
+  },
+  "model-layer10.safetensors": {
+    "size": 1246242744,
+    "sha256": "bf1c500e05cd5403dea560095c738ec262900dec9681f610bd8bc72b3c69a5a8"
+  },
+  "model-layer11.safetensors": {
+    "size": 1246242744,
+    "sha256": "8157a0835e691f81e5b6bf9559c0f39a0cf9f0a50cd6e882812b881f644c27a5"
+  },
+  "model-layer12.safetensors": {
+    "size": 1246242744,
+    "sha256": "86aea16dc342115ada2f88ed19488a5bda9010db8cc51d07925de4f3898ed4cb"
+  },
+  "model-layer13.safetensors": {
+    "size": 1246242744,
+    "sha256": "0cf1ddd8faf08d26d795e17587c0d2387e1007078d0407abdd7d0fc2bae1930d"
+  },
+  "model-layer14.safetensors": {
+    "size": 1246242744,
+    "sha256": "ad2a5515b5a87cac5cbde08f893659300d8131e60a5d55073e1fb6231652871e"
+  },
+  "model-layer15.safetensors": {
+    "size": 1246242744,
+    "sha256": "c64d3eeda65a857794000a6b6305ca0016a6a6f2407af676a7af310bc892f87a"
+  },
+  "model-layer16.safetensors": {
+    "size": 1246242744,
+    "sha256": "2c95589f1010b77db6be5e1506e0d828a314327cf076873cdbb1b7b3c5f729fe"
+  },
+  "model-layer17.safetensors": {
+    "size": 1246242744,
+    "sha256": "a91eb3fb22fdf2c4e2a4ce645a8eff0451650a148efa2277e9d658627048d172"
+  },
+  "model-layer18.safetensors": {
+    "size": 1246242744,
+    "sha256": "c7b12c1fa6c193ce3ec2d2b92119660061a1a405558f0f8a02606f0108cbae48"
+  },
+  "model-layer19.safetensors": {
+    "size": 1246242744,
+    "sha256": "e747589fe52f05d89074d0bb5a205695359caaa48e2584e687d4f31f76002e7f"
+  },
+  "model-layer20.safetensors": {
+    "size": 1246242744,
+    "sha256": "abb907d66257c4ed213149de075b3458dca05143cc87ac37aa6f6ed6cbe46063"
+  },
+  "model-layer21.safetensors": {
+    "size": 1246242744,
+    "sha256": "267c8674a1f31179952ed71cc3f07630d253e878fba90eed7c4901a2ff0bd66f"
+  },
+  "model-layer22.safetensors": {
+    "size": 1246242744,
+    "sha256": "ade164af7c2e14cbe48bd22879645f550da512dcbf2a8ba74c36ea34d14eb9eb"
+  },
+  "model-layer23.safetensors": {
+    "size": 1246242744,
+    "sha256": "a7fe72bec006eecedfde80855cece2ba448f5d4bd5b02208bb1aebf0c2f2d4cb"
+  },
+  "model-layer24.safetensors": {
+    "size": 1246242744,
+    "sha256": "fd0f7fdb02ce474d9601fb13a95d5604119ecba8387ab81ba6ef1c9c5873b277"
+  },
+  "model-layer25.safetensors": {
+    "size": 1246242744,
+    "sha256": "5c6eef2dbd6d067cc96f8809bbb56574edbdf2966c12e8d1660addd9e91d5050"
+  },
+  "model-layer26.safetensors": {
+    "size": 1246242744,
+    "sha256": "4caa6bdf72f8b6968145e1dcd1ca66802d6c285d0a5c3f27cb2cc09caf762be0"
+  },
+  "model-layer27.safetensors": {
+    "size": 1246242744,
+    "sha256": "56df66c480a627c4408c21eadd01a2db3a2562aa9fe4a503133f2b4d7104985b"
+  },
+  "model-layer28.safetensors": {
+    "size": 1246242744,
+    "sha256": "2b9025595f1d85f8df0f183b287004030932e5c565744e6732f35fe8ee7d9b83"
+  },
+  "model-layer29.safetensors": {
+    "size": 1246242744,
+    "sha256": "95303333d4883fe71bf4f0d7fb3e093dd1b182ce0b0b5aefbe3121c1248faa0a"
+  },
+  "model-layer30.safetensors": {
+    "size": 1246242744,
+    "sha256": "c00bf25605f0d350c50d127c00dec3c4172314c8e50997e6b4d9684599ca4104"
+  },
+  "model-layer31.safetensors": {
+    "size": 1246242744,
+    "sha256": "a399b2372c8ec2061477bb4e297704bb9bb556307bf9f99ac08984ae69c3c7b7"
+  },
+  "model-layer32.safetensors": {
+    "size": 1246242744,
+    "sha256": "477d3d9df056e14e93ead635bdc03fdbd5939d4e383e99a6ccf14e19fd104e09"
+  },
+  "model-layer33.safetensors": {
+    "size": 1246242744,
+    "sha256": "94e0634247a07f9af75e5f934eeebf46fd75f156f1249ac551b3e051d8366921"
+  },
+  "model-layer34.safetensors": {
+    "size": 1246242744,
+    "sha256": "965295a1d1cfcc1ca24cdae4c5c6a7924590925ac03c7ed4a5d0ebdffd6bb4b7"
+  },
+  "model-layer35.safetensors": {
+    "size": 1246242744,
+    "sha256": "83edb720e7675efe935bc4900df47901a56084a05e37055701a96a664d3e78a6"
+  },
+  "model-layer36.safetensors": {
+    "size": 1246242744,
+    "sha256": "c47561a0508c42683f51ae86503c8b318d1e7d120be8fcb9a2814b4f687428b3"
+  },
+  "model-layer37.safetensors": {
+    "size": 1246242744,
+    "sha256": "735a9fc6ddf3048996215b5c624aecae24092b32a80affa35b9c3a55f658f10f"
+  },
+  "model-layer38.safetensors": {
+    "size": 1246242744,
+    "sha256": "4a9f4399a528edcfdee00cfdb81f26ec52d3ce07fb87872b1ac62dfc97cef3c6"
+  },
+  "model-layer39.safetensors": {
+    "size": 1246242744,
+    "sha256": "ff69afeb6bd7282fa5378d186b4d513e9b9e9ddd69bbaa3ab495b69d3c70d56e"
+  },
+  "model-layer40.safetensors": {
+    "size": 1246242744,
+    "sha256": "772b51a497f49da9f70dea42ff96a41bb0d0e48c0af397dc11d3cffb974e97b3"
+  },
+  "model-layer41.safetensors": {
+    "size": 1246242744,
+    "sha256": "aec64df5399709897307324d9a3ba42482b0b70550a128f08988953adba7cd92"
+  },
+  "model-layer42.safetensors": {
+    "size": 1246242744,
+    "sha256": "fdb7da7421042bfb2667fb2fe49b7604a58c8ca270b1023478252434dd28be63"
+  },
+  "model-layer43.safetensors": {
+    "size": 1246242744,
+    "sha256": "851822f46abc14ae31423972d6595ace547d2585a67e38adc261e55d40a9decc"
+  },
+  "model-layer44.safetensors": {
+    "size": 1246242744,
+    "sha256": "463128057c36dd01f8a3fce9e1b2d0042bc68dbb2627a50c3858770be426a308"
+  },
+  "model-layer45.safetensors": {
+    "size": 1246242744,
+    "sha256": "5e3aac469aaab6674188b1e701a2c20fff8e022311ea70975144974ac5b58e19"
+  },
+  "model-layer46.safetensors": {
+    "size": 1246242744,
+    "sha256": "74b1803e5bfecc2ef9987018777419c1ef4fe558e6687ee47576403f0313812c"
+  },
+  "model-layer47.safetensors": {
+    "size": 1246242744,
+    "sha256": "c21ad751f07619441aa33f104b37b4bee5c80e2b0792ce325a04c39eac68a413"
+  },
+  "model-post.safetensors": {
+    "size": 622334184,
+    "sha256": "c698db8bcca703badc1a484b1008bb77441b0e9fd44370efdd8fe092dccfbd81"
+  },
+  "model-pre.safetensors": {
+    "size": 1699632560,
+    "sha256": "ab32f3fa534d7eb9150f3ebf8ffb45e4e564f57a63801a49657f2a109d3df41f"
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "model": "Qwen4-35B-A3B",
+  "expert_budgets": [
+    16,
+    32,
+    48,
+    64,
+    96,
+    128,
+    192,
+    256
+  ],
+  "active_routed_experts": 8,
+  "shared_expert": true,
+  "layers": 40,
+  "calibration": {
+    "source": "Vision-SR1-47K with fixed supervised answers",
+    "rows": 300,
+    "stride": 4,
+    "tokens": 632090,
+    "positions": 158026,
+    "ending_positions": 390
+  },
+  "ordering": {
+    "boundary_recalibration": true,
+    "closure_floor": true,
+    "interaction_terms": true
+  },
+  "weight_format": "BF16, MTP omitted on export",
+  "frozen": [
+    "vision encoder and aligner",
+    "n-gram embedding table",
+    "discrete sparse attention indexers"
+  ],
+  "trainable_language_parameters": 35024497280,
+  "recovery": {
+    "stage": "original initialization",
+    "warmup_sft": 0,
+    "schedule_seed": 42,
+    "pair_seed": 20261021,
+    "steps": 125,
+    "batch_size": 128,
+    "offline_teacher": {
+      "model": "Qwen4-35B-A3B",
+      "reasoning_effort": "high",
+      "temperature": 1,
+      "top_p": 1,
+      "top_k": -1,
+      "repetition_penalty": 1,
+      "max_tokens": 32768,
+      "correctness_filter": false
+    },
+    "optimizer": {
+      "name": "AdamW",
+      "betas": [
+        0.9,
+        0.999
+      ],
+      "eps": 1e-08,
+      "weight_decay": 0.1,
+      "clip_norm": 1.0,
+      "peak_lr": 2e-05,
+      "final_lr": 4e-06,
+      "warmup_visits": 1600,
+      "decay": "cosine",
+      "main_and_moments": "FP32"
+    },
+    "protection": {
+      "autonomous_answers_per_step": 128,
+      "max_tokens": 16384,
+      "target": "For each passing probe, the larger subnet loses only its direct FC1/FC2 weight gradients on overlapping routed experts."
+    },
+    "loss": "equal-role full-vocabulary forward KL on frozen Qwen4 teacher prefixes",
+    "temperature": 1,
+    "normalization": "sum over both roles divided by 2N"
+  },
+  "evaluation": {
+    "datasets": [
+      "MMStar",
+      "MathVision-mini",
+      "MMMU",
+      "MMBench-EN",
+      "MathVista-mini",
+      "ChartX-QA",
+      "OmniSpatial",
+      "FrontierScience",
+      "GPQA-Diamond"
+    ],
+    "expected_examples": [
+      1494,
+      304,
+      900,
+      4816,
+      1477,
+      1152,
+      1533,
+      160,
+      198
+    ],
+    "completion_limit": 32768,
+    "reasoning_effort": "high",
+    "temperature": 0.8,
+    "top_k": 20,
+    "top_p": 0.95,
+    "means": "equal tasks within each budget, equal budgets within a family; compute only complete means"
+  }
+}

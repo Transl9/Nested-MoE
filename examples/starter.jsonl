@@ -1,0 +1,4 @@
+{"question":"<image>\nWhich bar is tallest?\nA. The left bar\nB. The center bar\nC. The right bar\nGive the letter as your final answer.","images":["chart.png"],"reference":"B"}
+{"question":"<image>\nHow many blue bars are in the chart? End with just the integer.","images":["chart.png"],"reference":"3"}
+{"question":"<image>\nWhich bar is shortest?\nA. Left\nB. Center\nC. Right\nAnswer with the letter.","images":["chart.png"],"reference":"A"}
+{"question":"Here is a chart. <image>\nHow many bars are taller than bar A? Give the integer.","images":["chart.png"],"reference":"2"}

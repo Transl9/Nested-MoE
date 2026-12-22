@@ -1,0 +1,378 @@
+[
+  {
+    "experts": 384,
+    "model_parallel": 1,
+    "payload_bytes": 510286023000,
+    "rank_tensor_bytes": [
+      511727454552
+    ],
+    "max_gib": 476.5833304747939
+  },
+  {
+    "experts": 384,
+    "model_parallel": 2,
+    "payload_bytes": 510286023000,
+    "rank_tensor_bytes": [
+      257689320912,
+      257689320912
+    ],
+    "max_gib": 239.9918818026781
+  },
+  {
+    "experts": 384,
+    "model_parallel": 4,
+    "payload_bytes": 510286023000,
+    "rank_tensor_bytes": [
+      130670254224,
+      130670254224,
+      130670254224,
+      130670254224
+    ],
+    "max_gib": 121.69615758955479
+  },
+  {
+    "experts": 384,
+    "model_parallel": 8,
+    "payload_bytes": 510286023000,
+    "rank_tensor_bytes": [
+      67160720880,
+      67160720880,
+      67160720880,
+      67160720880,
+      67160720880,
+      67160720880,
+      67160720880,
+      67160720880
+    ],
+    "max_gib": 62.548295482993126
+  },
+  {
+    "experts": 288,
+    "model_parallel": 1,
+    "payload_bytes": 438052213080,
+    "rank_tensor_bytes": [
+      439493644632
+    ],
+    "max_gib": 409.3103526458144
+  },
+  {
+    "experts": 288,
+    "model_parallel": 2,
+    "payload_bytes": 438052213080,
+    "rank_tensor_bytes": [
+      221552739792,
+      221552739792
+    ],
+    "max_gib": 206.33706803619862
+  },
+  {
+    "experts": 288,
+    "model_parallel": 4,
+    "payload_bytes": 438052213080,
+    "rank_tensor_bytes": [
+      112582287504,
+      112582287504,
+      112582287504,
+      112582287504
+    ],
+    "max_gib": 104.8504258543253
+  },
+  {
+    "experts": 288,
+    "model_parallel": 8,
+    "payload_bytes": 438052213080,
+    "rank_tensor_bytes": [
+      58097061360,
+      58097061360,
+      58097061360,
+      58097061360,
+      58097061360,
+      58097061360,
+      58097061360,
+      58097061360
+    ],
+    "max_gib": 54.107104763388634
+  },
+  {
+    "experts": 192,
+    "model_parallel": 1,
+    "payload_bytes": 365818403160,
+    "rank_tensor_bytes": [
+      367259834712
+    ],
+    "max_gib": 342.0373748168349
+  },
+  {
+    "experts": 192,
+    "model_parallel": 2,
+    "payload_bytes": 365818403160,
+    "rank_tensor_bytes": [
+      185416158672,
+      185416158672
+    ],
+    "max_gib": 172.68225426971912
+  },
+  {
+    "experts": 192,
+    "model_parallel": 4,
+    "payload_bytes": 365818403160,
+    "rank_tensor_bytes": [
+      94494320784,
+      94494320784,
+      94494320784,
+      94494320784
+    ],
+    "max_gib": 88.0046941190958
+  },
+  {
+    "experts": 192,
+    "model_parallel": 8,
+    "payload_bytes": 365818403160,
+    "rank_tensor_bytes": [
+      49033401840,
+      49033401840,
+      49033401840,
+      49033401840,
+      49033401840,
+      49033401840,
+      49033401840,
+      49033401840
+    ],
+    "max_gib": 45.66591404378414
+  },
+  {
+    "experts": 144,
+    "model_parallel": 1,
+    "payload_bytes": 329701498200,
+    "rank_tensor_bytes": [
+      331142929752
+    ],
+    "max_gib": 308.4008859023452
+  },
+  {
+    "experts": 144,
+    "model_parallel": 2,
+    "payload_bytes": 329701498200,
+    "rank_tensor_bytes": [
+      167347868112,
+      167347868112
+    ],
+    "max_gib": 155.85484738647938
+  },
+  {
+    "experts": 144,
+    "model_parallel": 4,
+    "payload_bytes": 329701498200,
+    "rank_tensor_bytes": [
+      85450337424,
+      85450337424,
+      85450337424,
+      85450337424
+    ],
+    "max_gib": 79.58182825148106
+  },
+  {
+    "experts": 144,
+    "model_parallel": 8,
+    "payload_bytes": 329701498200,
+    "rank_tensor_bytes": [
+      44501572080,
+      44501572080,
+      44501572080,
+      44501572080,
+      44501572080,
+      44501572080,
+      44501572080,
+      44501572080
+    ],
+    "max_gib": 41.445318683981895
+  },
+  {
+    "experts": 96,
+    "model_parallel": 1,
+    "payload_bytes": 293584593240,
+    "rank_tensor_bytes": [
+      295026024792
+    ],
+    "max_gib": 274.76439698785543
+  },
+  {
+    "experts": 96,
+    "model_parallel": 2,
+    "payload_bytes": 293584593240,
+    "rank_tensor_bytes": [
+      149279577552,
+      149279577552
+    ],
+    "max_gib": 139.02744050323963
+  },
+  {
+    "experts": 96,
+    "model_parallel": 4,
+    "payload_bytes": 293584593240,
+    "rank_tensor_bytes": [
+      76406354064,
+      76406354064,
+      76406354064,
+      76406354064
+    ],
+    "max_gib": 71.15896238386631
+  },
+  {
+    "experts": 96,
+    "model_parallel": 8,
+    "payload_bytes": 293584593240,
+    "rank_tensor_bytes": [
+      39969742320,
+      39969742320,
+      39969742320,
+      39969742320,
+      39969742320,
+      39969742320,
+      39969742320,
+      39969742320
+    ],
+    "max_gib": 37.22472332417965
+  },
+  {
+    "experts": 72,
+    "model_parallel": 1,
+    "payload_bytes": 275526140760,
+    "rank_tensor_bytes": [
+      276967572312
+    ],
+    "max_gib": 257.94615253061056
+  },
+  {
+    "experts": 72,
+    "model_parallel": 2,
+    "payload_bytes": 275526140760,
+    "rank_tensor_bytes": [
+      140245432272,
+      140245432272
+    ],
+    "max_gib": 130.61373706161976
+  },
+  {
+    "experts": 72,
+    "model_parallel": 4,
+    "payload_bytes": 275526140760,
+    "rank_tensor_bytes": [
+      71884362384,
+      71884362384,
+      71884362384,
+      71884362384
+    ],
+    "max_gib": 66.94752945005894
+  },
+  {
+    "experts": 72,
+    "model_parallel": 8,
+    "payload_bytes": 275526140760,
+    "rank_tensor_bytes": [
+      37703827440,
+      37703827440,
+      37703827440,
+      37703827440,
+      37703827440,
+      37703827440,
+      37703827440,
+      37703827440
+    ],
+    "max_gib": 35.114425644278526
+  },
+  {
+    "experts": 48,
+    "model_parallel": 1,
+    "payload_bytes": 257467688280,
+    "rank_tensor_bytes": [
+      258909119832
+    ],
+    "max_gib": 241.1279080733657
+  },
+  {
+    "experts": 48,
+    "model_parallel": 2,
+    "payload_bytes": 257467688280,
+    "rank_tensor_bytes": [
+      131211286992,
+      131211286992
+    ],
+    "max_gib": 122.20003361999989
+  },
+  {
+    "experts": 48,
+    "model_parallel": 4,
+    "payload_bytes": 257467688280,
+    "rank_tensor_bytes": [
+      67362370704,
+      67362370704,
+      67362370704,
+      67362370704
+    ],
+    "max_gib": 62.736096516251564
+  },
+  {
+    "experts": 48,
+    "model_parallel": 8,
+    "payload_bytes": 257467688280,
+    "rank_tensor_bytes": [
+      35437912560,
+      35437912560,
+      35437912560,
+      35437912560,
+      35437912560,
+      35437912560,
+      35437912560,
+      35437912560
+    ],
+    "max_gib": 33.0041279643774
+  },
+  {
+    "experts": 24,
+    "model_parallel": 1,
+    "payload_bytes": 239409235800,
+    "rank_tensor_bytes": [
+      240850667352
+    ],
+    "max_gib": 224.30966361612082
+  },
+  {
+    "experts": 24,
+    "model_parallel": 2,
+    "payload_bytes": 239409235800,
+    "rank_tensor_bytes": [
+      122177141712,
+      122177141712
+    ],
+    "max_gib": 113.78633017838001
+  },
+  {
+    "experts": 24,
+    "model_parallel": 4,
+    "payload_bytes": 239409235800,
+    "rank_tensor_bytes": [
+      62840379024,
+      62840379024,
+      62840379024,
+      62840379024
+    ],
+    "max_gib": 58.52466358244419
+  },
+  {
+    "experts": 24,
+    "model_parallel": 8,
+    "payload_bytes": 239409235800,
+    "rank_tensor_bytes": [
+      33171997680,
+      33171997680,
+      33171997680,
+      33171997680,
+      33171997680,
+      33171997680,
+      33171997680,
+      33171997680
+    ],
+    "max_gib": 30.89383028447628
+  }
+]

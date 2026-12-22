@@ -1,0 +1,16 @@
+# Constraints for the reference Linux CPU environment. Choose the PyTorch CPU
+# index separately. These versions are not requirements for the stdlib exporter.
+torch==2.16.0
+torchvision==0.29.2
+transformers==5.27.1
+accelerate==1.16.0
+huggingface-hub==2.8.0
+hf-xet==1.8.2
+tiktoken==0.14.0
+einops==0.8.2
+pillow==13.0.0
+blobfile==4.0.0
+numpy==2.4.6
+safetensors==0.8.0
+sympy==1.14.0
+filelock==4.7.0
