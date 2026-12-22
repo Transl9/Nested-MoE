@@ -1,0 +1,32 @@
+WEBVTT
+
+00:00:00.070 --> 00:00:02.452
+Can one model fit multiple devices?
+
+00:00:02.660 --> 00:00:04.298
+Rank experts in each layer.
+
+00:00:04.500 --> 00:00:06.828
+Sample two sizes. Train them together.
+
+00:00:07.040 --> 00:00:09.376
+One checkpoint. Hundreds of sizes.
+
+00:00:09.600 --> 00:00:12.570
+Keep as many top-ranked experts as memory allows.
+
+00:00:12.790 --> 00:00:15.816
+Each token still activates eight experts per layer.
+
+00:00:16.060 --> 00:00:20.097
+Half the experts. Over ninety-seven percent of the original score.
+
+00:00:20.320 --> 00:00:25.371
+We validated Nested-MoE’s effectiveness on eight models across three families.
+
+00:00:25.590 --> 00:00:27.493
+From data centers to your phone.
+
+00:00:27.730 --> 00:00:29.725
+Train once. Export to fit.
+

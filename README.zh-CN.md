@@ -1,8 +1,13 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/nested-moe-dark.svg">
-    <img src="assets/nested-moe.svg" width="440" alt="Nested-MoE — Train once. Export to fit." title="Learning a Model Family Across Memory Budgets from One Pretrained MoE">
-  </picture>
+  <a href="https://transl9.github.io/Nested-MoE/?lang=zh">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/nested-moe-dark.svg">
+      <img src="assets/nested-moe.svg" width="405" alt="Nested-MoE" title="Learning a Model Family Across Memory Budgets from One Pretrained MoE">
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <strong><a href="https://transl9.github.io/Nested-MoE/?lang=zh">项目主页</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">模型集合</a></strong>
 </p>
 <p align="center">
   <a href="#模型权重">模型权重</a> · <a href="#快速开始">快速开始</a> · <a href="#方法">方法</a> · <a href="#实验结果">实验结果</a> · <a href="docs/TRAINING.zh-CN.md">训练</a> · <a href="docs/INFERENCE.zh-CN.md">部署与推理</a> · <a href="README.md">English</a>

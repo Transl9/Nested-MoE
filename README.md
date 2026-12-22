@@ -1,8 +1,13 @@
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/nested-moe-dark.svg">
-    <img src="assets/nested-moe.svg" width="440" alt="Nested-MoE — Train once. Export to fit." title="Learning a Model Family Across Memory Budgets from One Pretrained MoE">
-  </picture>
+  <a href="https://transl9.github.io/Nested-MoE/">
+    <picture>
+      <source media="(prefers-color-scheme: dark)" srcset="assets/nested-moe-dark.svg">
+      <img src="assets/nested-moe.svg" width="405" alt="Nested-MoE" title="Learning a Model Family Across Memory Budgets from One Pretrained MoE">
+    </picture>
+  </a>
+</p>
+<p align="center">
+  <strong><a href="https://transl9.github.io/Nested-MoE/">Project page</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">Models</a></strong>
 </p>
 <p align="center">
   <a href="#checkpoints">Checkpoints</a> · <a href="#quick-start">Quick start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="docs/TRAINING.md">Training</a> · <a href="docs/INFERENCE.md">Deployment</a> · <a href="README.zh-CN.md">简体中文</a>
