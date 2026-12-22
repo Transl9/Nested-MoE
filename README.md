@@ -7,7 +7,7 @@
   </a>
 </p>
 <p align="center">
-  <strong><a href="https://transl9.github.io/Nested-MoE/">Project page</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">Models</a></strong>
+  <strong><a href="https://transl9.github.io/Nested-MoE/">Project page</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">Models</a> · <a href="#citation">Cite</a></strong>
 </p>
 <p align="center">
   <a href="#checkpoints">Checkpoints</a> · <a href="#quick-start">Quick start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="docs/TRAINING.md">Training</a> · <a href="docs/INFERENCE.md">Deployment</a> · <a href="README.zh-CN.md">简体中文</a>
@@ -119,3 +119,15 @@ To train from a pretrained backbone on your own data, see [Training](docs/TRAINI
 ## 📄 License
 
 The code is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for third-party code. Weights, expert orders and datasets have separate terms. The [Qwen Community License 1.0](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE) requires a separate license for certain commercial uses of Qwen3.8-Flash-Next.
+
+## Citation
+
+```bibtex
+@misc{tu_nested_moe,
+  title = {{Nested-MoE}: Learning a Model Family Across Memory Budgets from One Pretrained {MoE}},
+  author = {Tu, Chongjun and Cheng, Wei and Ye, Peng and Rong, Yicheng and Yu, Gang and Zou, Difan and Chen, Tao},
+  year = {2026},
+  note = {Preprint},
+  url = {https://transl9.github.io/Nested-MoE/}
+}
+```

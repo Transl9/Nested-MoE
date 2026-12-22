@@ -7,7 +7,7 @@
   </a>
 </p>
 <p align="center">
-  <strong><a href="https://transl9.github.io/Nested-MoE/?lang=zh">项目主页</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">模型集合</a></strong>
+  <strong><a href="https://transl9.github.io/Nested-MoE/?lang=zh">项目主页</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">模型集合</a> · <a href="#引用">引用</a></strong>
 </p>
 <p align="center">
   <a href="#模型权重">模型权重</a> · <a href="#快速开始">快速开始</a> · <a href="#方法">方法</a> · <a href="#实验结果">实验结果</a> · <a href="docs/TRAINING.zh-CN.md">训练</a> · <a href="docs/INFERENCE.zh-CN.md">部署与推理</a> · <a href="README.md">English</a>
@@ -119,3 +119,15 @@ nmoe export --model Qwen3.5-35B-A3B \
 ## 📄 许可
 
 本项目的原创代码采用 [Apache-2.0](LICENSE) 许可证。第三方代码见 [NOTICE](NOTICE)。模型权重、专家排序结果和数据集各有使用条款。Qwen3.8-Flash-Next 适用 [Qwen Community License 1.0](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE)，部分商业用途需要另行授权。
+
+## 引用
+
+```bibtex
+@misc{tu_nested_moe,
+  title = {{Nested-MoE}: Learning a Model Family Across Memory Budgets from One Pretrained {MoE}},
+  author = {Tu, Chongjun and Cheng, Wei and Ye, Peng and Rong, Yicheng and Yu, Gang and Zou, Difan and Chen, Tao},
+  year = {2026},
+  note = {Preprint},
+  url = {https://transl9.github.io/Nested-MoE/}
+}
+```
