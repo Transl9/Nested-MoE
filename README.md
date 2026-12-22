@@ -30,53 +30,44 @@ We rank the experts in each layer of the frozen model. The 64-expert model uses 
 
 ## 📊 Results
 
-**Before distillation**, we compare nine ways to rank experts. Nested-MoE has the highest mean score across eight budgets on five of the seven models in the paper.
+**Before distillation**, Nested-MoE ranks first among nine expert ordering methods on **five of the seven models** in the paper, based on the mean score across eight export sizes. For Qwen4, we evaluated only Nested-MoE.
 
-![Expert ordering before distillation. Each curve shows the mean score across nine benchmarks, and the heatmap shows Nested-MoE’s rank.](assets/ordering.png)
+<p align="center">
+  <a href="assets/ordering.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/ordering-mobile.png">
+      <img src="assets/ordering.png" alt="Expert ordering before distillation at eight expert counts per layer. Nested-MoE leads on five models. NAEE leads on Qwen3.8 and RAZOR on GLM. Qwen4 shows only Nested-MoE.">
+    </picture>
+  </a>
+</p>
 
-**After distillation**, all eight models score higher at **one quarter of the experts**. For Qwen3.5-35B-A3B with 64 experts per layer, the nine-benchmark mean rises from **44.9 to 60.6**.
+**After distillation**, all eight models score higher when keeping **one quarter of the experts** per layer. For Qwen3.5-35B-A3B at 64 experts, the nine-benchmark mean rises from **44.9 to 60.6**. With **half the experts**, the eight models retain **93.0–98.4%** of their original teachers’ mean scores.
 
-<a href="assets/distillation.png">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/distillation-mobile.png">
-    <img src="assets/distillation.png" alt="Before and after distillation on eight models. At one quarter of the experts, gains range from 1.3 to 17.0 points. Diamonds mark seven extra Qwen4 sizes.">
-  </picture>
-</a>
+<p align="center">
+  <a href="assets/distillation.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/distillation-mobile.png">
+      <img src="assets/distillation.png" alt="Mean scores before and after distillation at the same eight sizes for each model. With one quarter of the experts, gains range from 1.3 to 17.0 points.">
+    </picture>
+  </a>
+</p>
 
 <a name="checkpoints"></a>
 
 ## 🤗 Checkpoints
 
-With **half the experts per layer**, the eight models retain **93.0–98.4%** of their original teachers’ mean scores across nine benchmarks. The arrows compare expert counts and weight sizes for the full and reduced exports after distillation.
+The full pool is the original number of routed experts per MoE layer. You can keep any whole number within the listed range. [VRAM estimates](results/device-memory.csv) cover all weights on one GPU, excluding the KV cache and runtime overhead.
 
-| Model on Hugging Face | Kept per layer | Size (GiB) | Score vs. base |
+| Model on Hugging Face | Full pool | Kept per layer | VRAM for weights (GiB) |
 |---|---:|---:|---:|
-| [Qwen3-VL-30B-A3B-Thinking](https://huggingface.co/Transl/Nested-MoE-Qwen3-VL-30B-A3B-Thinking) | 128 → 64 | 57.87 → 30.86 | 93.0% |
-| [Qwen3.5-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-35B-A3B) | 256 → 128 | 65.39 → 35.37 | 97.1% |
-| [Qwen3.6-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.6-35B-A3B) | 256 → 128 | 65.39 → 35.37 | 97.9% |
-| [Qwen4-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen4-35B-A3B) | 256 → 128 | 104.24 → 74.22 | 97.3% |
-| [Qwen3.5-122B-A10B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-122B-A10B) | 256 → 128 | 228.29 → 120.26 | 96.3% |
-| [Qwen3.8-Flash-Next](https://huggingface.co/Transl/Nested-MoE-Qwen3.8-Flash-Next) | 512 → 256 | 330.42 → 217.86 | 97.9% |
-| [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 → 144 | 584.74 → 301.19 | 94.4% |
-| [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 → 192 | 475.24 → 340.69 | 98.4% |
-
-<details>
-<summary>All export ranges and weight sizes</summary>
-
-Choose any integer within the range for your model. The endpoints show the smallest and largest exports. Sizes exclude the KV cache and runtime overhead. Scores are available only for [evaluated sizes](results/budgets.csv).
-
-| Model | Experts per layer | Weights (GiB) |
-|---|---:|---:|
-| Qwen3-VL-30B-A3B-Thinking | 8–128 | 7.23–57.87 |
-| Qwen3.5-35B-A3B | 16–256 | 9.11–65.39 |
-| Qwen3.6-35B-A3B | 16–256 | 9.11–65.39 |
-| Qwen4-35B-A3B | 16–256 | 47.96–104.24 |
-| Qwen3.5-122B-A10B | 16–256 | 25.73–228.29 |
-| Qwen3.8-Flash-Next | 32–512 | 119.37–330.42 |
-| GLM-5.3-Flash | 18–288 | 53.09–584.74 |
-| DeepSeek-V4.1-Flash | 24–384 | 222.97–475.24 |
-
-</details>
+| [Qwen3-VL-30B-A3B-Thinking](https://huggingface.co/Transl/Nested-MoE-Qwen3-VL-30B-A3B-Thinking) | 128 | 8–128 | 7.23–57.87 |
+| [Qwen3.5-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-35B-A3B) | 256 | 16–256 | 9.11–65.39 |
+| [Qwen3.6-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.6-35B-A3B) | 256 | 16–256 | 9.11–65.39 |
+| [Qwen4-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen4-35B-A3B) | 256 | 16–256 | 47.96–104.24 |
+| [Qwen3.5-122B-A10B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-122B-A10B) | 256 | 16–256 | 25.73–228.29 |
+| [Qwen3.8-Flash-Next](https://huggingface.co/Transl/Nested-MoE-Qwen3.8-Flash-Next) | 512 | 32–512 | 119.37–330.42 |
+| [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 | 18–288 | 53.03–584.77 |
+| [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 | 24–384 | 224.31–476.58 |
 
 [Recommended sizes](docs/INFERENCE.md#recommended-export-budgets) · [GPU memory](docs/MEMORY.md) · [All 71 measurements](results/budgets.csv)
 

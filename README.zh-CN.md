@@ -30,53 +30,44 @@
 
 ## 📊 实验结果
 
-**蒸馏前**，我们在论文的七个模型上比较了九种专家排序方法。按八档专家数的平均分计算，Nested-MoE 在其中五个模型上排名第一。
+**蒸馏前**，我们在论文的七个模型上比较了九种专家排序方法。按八档专家数的平均分计算，Nested-MoE 在其中**五个模型上排名第一**。Qwen4 只评测了 Nested-MoE。
 
-![蒸馏前的专家排序对比。曲线表示九项基准测试的平均分，热图表示 Nested-MoE 的排名。](assets/ordering.png)
+<p align="center">
+  <a href="assets/ordering.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/ordering-mobile.png">
+      <img src="assets/ordering.png" alt="每个模型展示八档专家数下的蒸馏前成绩。Nested-MoE 在五个模型上平均分最高，NAEE 和 RAZOR 分别在 Qwen3.8 和 GLM 上领先。Qwen4 仅展示 Nested-MoE。">
+    </picture>
+  </a>
+</p>
 
-**蒸馏后**，在每层保留四分之一专家的条件下，包括 Qwen4 在内的八个模型得分都提高了。Qwen3.5-35B-A3B 每层保留 64 个专家时，九项均分从 **44.9 提升至 60.6**。
+**蒸馏后**，在每层保留**四分之一专家**的条件下，八个模型的成绩均有提高。Qwen3.5-35B-A3B 每层保留 64 个专家时，九项均分从 **44.9 提升至 60.6**。每层保留**一半专家**时，八个模型的九项均分达到各自原始教师模型的 **93.0%–98.4%**。
 
-<a href="assets/distillation.png">
-  <picture>
-    <source media="(max-width: 640px)" srcset="assets/distillation-mobile.png">
-    <img src="assets/distillation.png" alt="八个模型蒸馏前后的实测曲线。每层保留四分之一专家时，九项均分提高了 1.3 到 17.0 分。菱形标出 Qwen4 额外评测的七个尺寸。">
-  </picture>
-</a>
+<p align="center">
+  <a href="assets/distillation.png">
+    <picture>
+      <source media="(max-width: 640px)" srcset="assets/distillation-mobile.png">
+      <img src="assets/distillation.png" alt="八个模型分别在相同的八档专家数下对比蒸馏前后的九项均分。每层保留四分之一专家时，均分提高 1.3 到 17.0 分。">
+    </picture>
+  </a>
+</p>
 
 <a name="模型权重"></a>
 
 ## 🤗 模型权重
 
-**每层专家数减半**后，八个模型的九项均分达到各自原始教师模型的 **93.0%–98.4%**。箭头两侧分别对应蒸馏后保留全部专家和一半专家的版本。
+表中只统计每个 MoE 层的路由专家。导出时，保留数量可取范围内的任意整数。[权重显存](results/device-memory.csv)按全部权重加载到单张 GPU 估算，KV 缓存和其他运行开销另计。
 
-| 模型（Hugging Face） | 每层专家数 | 权重 (GiB) | 得分保留率 |
+| 模型（Hugging Face） | 每层专家总数 | 可选范围 | 权重显存 (GiB) |
 |---|---:|---:|---:|
-| [Qwen3-VL-30B-A3B-Thinking](https://huggingface.co/Transl/Nested-MoE-Qwen3-VL-30B-A3B-Thinking) | 128 → 64 | 57.87 → 30.86 | 93.0% |
-| [Qwen3.5-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-35B-A3B) | 256 → 128 | 65.39 → 35.37 | 97.1% |
-| [Qwen3.6-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.6-35B-A3B) | 256 → 128 | 65.39 → 35.37 | 97.9% |
-| [Qwen4-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen4-35B-A3B) | 256 → 128 | 104.24 → 74.22 | 97.3% |
-| [Qwen3.5-122B-A10B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-122B-A10B) | 256 → 128 | 228.29 → 120.26 | 96.3% |
-| [Qwen3.8-Flash-Next](https://huggingface.co/Transl/Nested-MoE-Qwen3.8-Flash-Next) | 512 → 256 | 330.42 → 217.86 | 97.9% |
-| [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 → 144 | 584.74 → 301.19 | 94.4% |
-| [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 → 192 | 475.24 → 340.69 | 98.4% |
-
-<details>
-<summary>各模型可导出的专家数范围和权重大小</summary>
-
-每层专家数可以取范围内的任意整数。两列的下限和上限分别对应最小和最大的导出版本。权重大小不含 KV 缓存和其他运行开销。只有[实际评测过的尺寸](results/budgets.csv)有成绩。
-
-| 模型 | 每层专家数 | 权重大小 (GiB) |
-|---|---:|---:|
-| Qwen3-VL-30B-A3B-Thinking | 8–128 | 7.23–57.87 |
-| Qwen3.5-35B-A3B | 16–256 | 9.11–65.39 |
-| Qwen3.6-35B-A3B | 16–256 | 9.11–65.39 |
-| Qwen4-35B-A3B | 16–256 | 47.96–104.24 |
-| Qwen3.5-122B-A10B | 16–256 | 25.73–228.29 |
-| Qwen3.8-Flash-Next | 32–512 | 119.37–330.42 |
-| GLM-5.3-Flash | 18–288 | 53.09–584.74 |
-| DeepSeek-V4.1-Flash | 24–384 | 222.97–475.24 |
-
-</details>
+| [Qwen3-VL-30B-A3B-Thinking](https://huggingface.co/Transl/Nested-MoE-Qwen3-VL-30B-A3B-Thinking) | 128 | 8–128 | 7.23–57.87 |
+| [Qwen3.5-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-35B-A3B) | 256 | 16–256 | 9.11–65.39 |
+| [Qwen3.6-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen3.6-35B-A3B) | 256 | 16–256 | 9.11–65.39 |
+| [Qwen4-35B-A3B](https://huggingface.co/Transl/Nested-MoE-Qwen4-35B-A3B) | 256 | 16–256 | 47.96–104.24 |
+| [Qwen3.5-122B-A10B](https://huggingface.co/Transl/Nested-MoE-Qwen3.5-122B-A10B) | 256 | 16–256 | 25.73–228.29 |
+| [Qwen3.8-Flash-Next](https://huggingface.co/Transl/Nested-MoE-Qwen3.8-Flash-Next) | 512 | 32–512 | 119.37–330.42 |
+| [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 | 18–288 | 53.03–584.77 |
+| [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 | 24–384 | 224.31–476.58 |
 
 [推荐导出档位](docs/INFERENCE.zh-CN.md#推荐导出档位) · [显存估算](docs/MEMORY.zh-CN.md) · [71 个实测结果](results/budgets.csv)
 
