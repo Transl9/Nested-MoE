@@ -21,7 +21,7 @@ On **Qwen3.5-35B-A3B**, keeping 128 of 256 experts per layer cuts BF16 weights f
 
 <a name="news"></a>
 
-**New** · We tested [Qwen4-35B-A3B](results/qwen4/) at 15 sizes, including seven never sampled during training.
+**News** · 🔥🔥🔥 We tested [Qwen4-35B-A3B](results/qwen4/) at 15 sizes, including seven never sampled during training.
 
 <a name="method"></a>
 
