@@ -1,6 +1,6 @@
 # One order per layer, one recovery run
 
-[简体中文](METHODS.zh-CN.md) · [Home](../README.md)
+[简体中文](METHODS.zh-CN.md) · [Home](../README.md) · [arXiv:2612.37744](https://arxiv.org/abs/2612.37744)
 
 The [main experiments](../results/means.csv) cover seven multimodal backbones. [Qwen4](../results/qwen4/) is an additional transfer experiment. The Nested-MoE checkpoints contain the recovered weights at full size. Their expert orders are fixed. To use a checkpoint, go directly to the [export and inference guide](INFERENCE.md).
 

@@ -7,7 +7,7 @@
   </a>
 </p>
 <p align="center">
-  <strong><a href="https://transl9.github.io/Nested-MoE/">Project page</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">Models</a> · <a href="#citation">Cite</a></strong>
+  <strong><a href="https://arxiv.org/abs/2612.37744">arXiv:2612.37744</a> · <a href="https://transl9.github.io/Nested-MoE/">Project page</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">Models</a> · <a href="#citation">Cite</a></strong>
 </p>
 <p align="center">
   <a href="#checkpoints">Checkpoints</a> · <a href="#quick-start">Quick start</a> · <a href="#method">Method</a> · <a href="#results">Results</a> · <a href="docs/TRAINING.md">Training</a> · <a href="docs/INFERENCE.md">Deployment</a> · <a href="README.zh-CN.md">简体中文</a>
@@ -127,7 +127,9 @@ The code is licensed under [Apache-2.0](LICENSE). See [NOTICE](NOTICE) for third
   title = {{Nested-MoE}: Learning a Model Family Across Memory Budgets from One Pretrained {MoE}},
   author = {Tu, Chongjun and Cheng, Wei and Ye, Peng and Rong, Yicheng and Yu, Gang and Zou, Difan and Chen, Tao},
   year = {2026},
-  note = {Preprint},
-  url = {https://transl9.github.io/Nested-MoE/}
+  eprint = {2612.37744},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.37744}
 }
 ```

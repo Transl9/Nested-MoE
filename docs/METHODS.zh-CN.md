@@ -1,6 +1,6 @@
 # 逐层给专家排序，一次训练得到多种尺寸
 
-[English](METHODS.md) · [首页](../README.zh-CN.md)
+[English](METHODS.md) · [首页](../README.zh-CN.md) · [arXiv:2612.37744](https://arxiv.org/abs/2612.37744)
 
 [论文主实验](../results/means.csv)覆盖七个多模态骨干模型。[Qwen4](../results/qwen4/README.zh-CN.md) 是后续的迁移实验。每份 Nested-MoE 权重保留了全部专家和训练前确定的逐层顺序。只想用模型的读者可以直接看[部署与推理](INFERENCE.zh-CN.md)。
 

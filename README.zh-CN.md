@@ -7,7 +7,7 @@
   </a>
 </p>
 <p align="center">
-  <strong><a href="https://transl9.github.io/Nested-MoE/?lang=zh">项目主页</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">模型集合</a> · <a href="#引用">引用</a></strong>
+  <strong><a href="https://arxiv.org/abs/2612.37744">arXiv:2612.37744</a> · <a href="https://transl9.github.io/Nested-MoE/?lang=zh">项目主页</a> · <a href="https://huggingface.co/collections/Transl/nested-moe">模型集合</a> · <a href="#引用">引用</a></strong>
 </p>
 <p align="center">
   <a href="#模型权重">模型权重</a> · <a href="#快速开始">快速开始</a> · <a href="#方法">方法</a> · <a href="#实验结果">实验结果</a> · <a href="docs/TRAINING.zh-CN.md">训练</a> · <a href="docs/INFERENCE.zh-CN.md">部署与推理</a> · <a href="README.md">English</a>
@@ -127,7 +127,9 @@ nmoe export --model Qwen3.5-35B-A3B \
   title = {{Nested-MoE}: Learning a Model Family Across Memory Budgets from One Pretrained {MoE}},
   author = {Tu, Chongjun and Cheng, Wei and Ye, Peng and Rong, Yicheng and Yu, Gang and Zou, Difan and Chen, Tao},
   year = {2026},
-  note = {Preprint},
-  url = {https://transl9.github.io/Nested-MoE/}
+  eprint = {2612.37744},
+  archivePrefix = {arXiv},
+  primaryClass = {cs.LG},
+  url = {https://arxiv.org/abs/2612.37744}
 }
 ```
