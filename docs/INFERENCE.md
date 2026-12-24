@@ -1,6 +1,6 @@
 # Deployment and inference
 
-[简体中文](INFERENCE.zh-CN.md) · [Home](../README.md) · [Recommended budgets](#recommended-export-budgets) · [Choose a size](#choose-a-size) · [Download](#download-and-export) · [Run](#run-a-prompt) · [DeepSeek](#deepseek-v41-flash) · [Troubleshooting](#troubleshooting)
+[简体中文](INFERENCE.zh-CN.md) · [Home](../README.md) · [Recommended budgets](#recommended-export-budgets) · [Choose a size](#choose-a-size) · [Download](#download-and-export) · [Run](#run-a-prompt) · [Python](#load-an-export-in-python) · [DeepSeek](#deepseek-v41-flash) · [Troubleshooting](#troubleshooting)
 
 ## Install
 
@@ -147,6 +147,52 @@ The runner uses a model's own chat template, greedy decoding and BF16 for the Tr
 | `Qwen3.8-Flash-Next` | Uses the Qwen4Exp class and a large n-gram table. Leave sufficient host memory for automatic placement. Review [the Qwen commercial terms](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE). |
 | `Qwen4-35B-A3B` | The supplied tokenizer and processor contain Python code. The runner checks the local code and tokenizer/processor configurations against the installed checksums before enabling the custom loader. |
 | `DeepSeek-V4.1-Flash` | Use the separate path below. Routed FP4 experts and their native scales are preserved. |
+
+## Load an export in Python
+
+Each exported `M<count>` folder is a standard Hugging Face Transformers checkpoint with only the routed expert count updated in `config.json` and compacted safetensors shards. For the seven Transformers backbones, load it directly from disk:
+
+```python
+import torch
+from PIL import Image
+from transformers import AutoModelForImageTextToText, AutoProcessor
+
+model_dir = "exports/M64"
+processor = AutoProcessor.from_pretrained(model_dir, local_files_only=True)
+model = AutoModelForImageTextToText.from_pretrained(
+    model_dir, dtype=torch.bfloat16, device_map="auto", local_files_only=True
+).eval()
+
+image = Image.open("examples/chart.png").convert("RGB")
+messages = [
+    {"role": "user", "content": [{"type": "image", "image": image}, {"type": "text", "text": "Which bar is tallest?"}]}
+]
+batch = processor.apply_chat_template(
+    messages, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt"
+).to(model.device)
+with torch.inference_mode():
+    output = model.generate(**batch, do_sample=False, max_new_tokens=64)
+reply = output[0, batch["input_ids"].shape[1] :]
+print(processor.decode(reply, skip_special_tokens=True))
+```
+
+Architecture notes when integrating directly:
+
+- **Qwen4-35B-A3B**: Run `nmoe verify` (or use `nmoe.inference.inputs`, which checks pinned checksums) before passing `trust_remote_code=True` to `AutoProcessor` / `AutoTokenizer`.
+- **Qwen4 and Qwen3.8 with CPU n-gram mapping**: Load with `from nmoe.mapped import load_mapped, place_mapped` instead of `from_pretrained` to keep the n-gram table mapped on host memory.
+- **DeepSeek-V4.1-Flash**: Use the pinned upstream converter and runtime described in [DeepSeek-V4.1-Flash](#deepseek-v41-flash).
+- **Serving engines (vLLM, SGLang, etc.)**: Because the exported folders keep standard safetensors layouts and updated `config.json` expert counts, they are structured for engines that support the corresponding upstream backbone. Verified serving-engine commands and version matrices will be added separately as each stack is tested.
+
+To call the offline planner, memory estimator or exporter from Python without the CLI:
+
+```python
+from nmoe.catalog import plan
+from nmoe.export import export, verify
+from nmoe.memory import placement
+
+rows = plan("Qwen3.5-35B-A3B", max_gib=24)
+gpu_layout = placement("Qwen4-35B-A3B", 56, gpus=1, mmap_ngram=True)
+```
 
 ## Mapped CPU inference
 

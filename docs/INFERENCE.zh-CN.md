@@ -1,6 +1,6 @@
 # 部署与推理
 
-[English](INFERENCE.md) · [首页](../README.zh-CN.md) · [推荐导出档位](#推荐导出档位) · [按显存选档](#按显存选档) · [下载](#下载与导出) · [推理](#运行示例) · [DeepSeek](#deepseek-v41-flash) · [常见问题](#常见问题)
+[English](INFERENCE.md) · [首页](../README.zh-CN.md) · [推荐导出档位](#推荐导出档位) · [按显存选档](#按显存选档) · [下载](#下载与导出) · [推理](#运行示例) · [Python 加载](#在-python-中加载导出模型) · [DeepSeek](#deepseek-v41-flash) · [常见问题](#常见问题)
 
 ## 安装
 
@@ -147,6 +147,52 @@ Qwen4 在这两个示例上的预期回答分别为 `5` 和 `B`。它们只检�
 | `Qwen3.8-Flash-Next` | 使用 Qwen4Exp 类和大型 n-gram 表，自动分配设备时要留足主存。另见 [Qwen 商用条款](https://huggingface.co/Qwen/Qwen3.8-Flash-Next/blob/812d96e10a0dd82b69d749e68693698cf6c36daa/LICENSE)。 |
 | `Qwen4-35B-A3B` | 分词器和处理器含 Python 代码，程序会先用安装包里的校验值核对本地代码及分词器、处理器配置，再启用自定义加载程序。 |
 | `DeepSeek-V4.1-Flash` | 使用下方的独立流程，保留 FP4 路由专家和原生缩放因子。 |
+
+## 在 Python 中加载导出模型
+
+导出的 `M<count>` 目录保持标准的 Hugging Face Transformers 权重布局，仅更新了 `config.json` 中的路由专家数并紧凑存储对应 safetensors 分片。使用 Transformers 的七个模型可直接从本地目录加载：
+
+```python
+import torch
+from PIL import Image
+from transformers import AutoModelForImageTextToText, AutoProcessor
+
+model_dir = "exports/M64"
+processor = AutoProcessor.from_pretrained(model_dir, local_files_only=True)
+model = AutoModelForImageTextToText.from_pretrained(
+    model_dir, dtype=torch.bfloat16, device_map="auto", local_files_only=True
+).eval()
+
+image = Image.open("examples/chart.png").convert("RGB")
+messages = [
+    {"role": "user", "content": [{"type": "image", "image": image}, {"type": "text", "text": "Which bar is tallest?"}]}
+]
+batch = processor.apply_chat_template(
+    messages, tokenize=True, add_generation_prompt=True, return_dict=True, return_tensors="pt"
+).to(model.device)
+with torch.inference_mode():
+    output = model.generate(**batch, do_sample=False, max_new_tokens=64)
+reply = output[0, batch["input_ids"].shape[1] :]
+print(processor.decode(reply, skip_special_tokens=True))
+```
+
+直接集成时需要注意以下架构差异：
+
+- **Qwen4-35B-A3B**：分词器和处理器包含自定义 Python 代码，请先运行 `nmoe verify`（或直接调用会校验哈希的 `nmoe.inference.inputs`），再向 `AutoProcessor` / `AutoTokenizer` 传入 `trust_remote_code=True`。
+- **Qwen4 与 Qwen3.8 的 CPU n-gram 映射**：请改用 `from nmoe.mapped import load_mapped, place_mapped` 加载，避免启动时将整张 n-gram 表拼入显存。
+- **DeepSeek-V4.1-Flash**：请按下方 [DeepSeek-V4.1-Flash](#deepseek-v41-flash) 流程使用上游转换程序与推理实现。
+- **推理服务引擎（vLLM、SGLang 等）**：导出目录保持标准的 safetensors 与更新后的 `config.json` 专家数，适用于支持对应上游模型架构的推理引擎；具体框架的实测启动命令与版本兼容表待独立验证后另行补充。
+
+在 Python 代码中直接调用离线选档、显存估算与导出接口：
+
+```python
+from nmoe.catalog import plan
+from nmoe.export import export, verify
+from nmoe.memory import placement
+
+rows = plan("Qwen3.5-35B-A3B", max_gib=24)
+gpu_layout = placement("Qwen4-35B-A3B", 56, gpus=1, mmap_ngram=True)
+```
 
 ## 在 CPU 上映射权重
 
