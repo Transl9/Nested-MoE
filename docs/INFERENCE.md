@@ -37,7 +37,7 @@ The reference checks used Linux, Python 3.11, torch 2.16.0 CPU, torchvision 0.29
 | DeepSeek-V4.1-Flash | 24, 48, 72, 96, 144, 192, 288, 384 |
 | Qwen4-35B-A3B | 16, 32, 48, 64, 96, 128, 192, 256 |
 
-`weight_gib` gives the exported weight size. `mean9` weights all nine benchmarks equally, and `score_retained_pct` expresses that mean as a percentage of the original full model’s mean. For example, Qwen3.5-35B-A3B with 128 experts per layer uses 35.37 GiB of weights and scores 70.97, retaining 97.1% of the original score. Use the [higher-precision scores](../src/nmoe/results.json) for calculations.
+At 128 experts per layer, Qwen3.5-35B-A3B saves **45.9%** of the full export’s weight storage and retains **97.1%** of the pretrained model’s nine-benchmark mean (70.97 vs. 73.11). A `score_retained_pct` above 100% means the export scored higher than the pretrained model. [Column definitions and exact values](../results/README.md)
 
 ### Seven intermediate sizes on Qwen4
 
@@ -50,6 +50,8 @@ Over 125 updates, training sampled two sizes per step. None of those 250 draws s
 ## Choose a size
 
 With `--max-gib`, `nmoe plan` picks the largest **evaluated** size that fits. For Qwen4, it considers all 15 measured sizes. Use `--experts` to specify another supported integer count or `--any-count` to search all counts. The planner reports weight size and a dash for the score at unevaluated counts.
+
+The table rounds weight sizes to two decimals. By default, `--max-gib` checks exact tensor bytes. For example, Qwen3.5-35B-A3B at 128 experts needs 35.37269 GiB, so `--max-gib 35.37` selects 96 experts. To select the 128-expert version directly, use `--experts 128`.
 
 Use the full model name from `nmoe list`, such as `Qwen3.5-35B-A3B`, or the matching Hub ID, `Transl/Nested-MoE-Qwen3.5-35B-A3B`. Both select the same checkpoint in `nmoe` and `nmoe-train`.
 

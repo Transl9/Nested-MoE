@@ -58,17 +58,18 @@ def main():
 
     for b, row, rec in zip(widths, rows, RESULTS["q4"]["rows"], strict=True):
         m = memory[b]
-        if (m["tensor_bytes"], m["tp"], m["cpu_ngram"]) != (row["tensor_bytes"], "2", "True"):
-            raise ValueError(f"Different checkpoint or device placement at {b} experts.")
-        if int(row["tensor_bytes"]) != rec["tensor_bytes"] or int(m["observations"]) != 8:
-            raise ValueError(f"Inconsistent size or observation count at {b} experts.")
+        if (m["tp"], m["cpu_ngram"], m["observations"]) != ("2", "True", "8"):
+            raise ValueError(f"Unexpected placement or observation count at {b} experts.")
+        size = int(m["tensor_bytes"])
+        if size != rec["tensor_bytes"] or row["weight_gib"] != f"{size / 2**30:.2f}":
+            raise ValueError(f"Inconsistent weight size at {b} experts.")
         low, load, high, cache = (
             float(m[k])
             for k in ("min_model_gib", "model_gib_per_gpu", "max_model_gib", "startup_kv_gib")
         )
         if not (0 < low <= load <= high and cache > 0 and load == rec["gpu"]):
             raise ValueError(f"Inconsistent memory measurements at {b} experts.")
-        assert (row["training_width"] == "True") == (rec["draws"] > 0)
+        assert (row["sampled_in_training"] == "True") == (rec["draws"] > 0)
 
     # Compute with the published precision. The CSV rounds each cell for display.
     scores = [rec["tasks"] for rec in RESULTS["q4"]["rows"]]

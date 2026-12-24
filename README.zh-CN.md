@@ -74,7 +74,7 @@
 | [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 | 18–288 | 53.03–584.77 |
 | [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 | 24–384 | 224.31–476.58 |
 
-[推荐导出档位](docs/INFERENCE.zh-CN.md#推荐导出档位) · [显存估算](docs/MEMORY.zh-CN.md) · [71 个实测结果](results/budgets.csv)
+[推荐导出档位](docs/INFERENCE.zh-CN.md#推荐导出档位) · [显存估算](docs/MEMORY.zh-CN.md) · [71 个实测结果](results/budgets.csv) · [结果表说明](results/README.zh-CN.md)
 
 <a name="快速开始"></a>
 

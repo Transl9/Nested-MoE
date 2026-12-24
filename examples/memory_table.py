@@ -15,9 +15,9 @@ def generate():
                     sizes = placement(key, row["experts"], gpus, mapped)
                     yield {
                         "model": MODELS[key]["name"],
-                        "experts_per_layer": row["experts"],
-                        "sampled_width": int(row["sampled_width"]),
-                        "mean_9": f"{row['mean']:.2f}",
+                        "experts": row["experts"],
+                        "sampled_in_training": row["sampled_width"],
+                        "mean9": f"{row['mean']:.2f}",
                         "checkpoint_bytes": row["tensor_bytes"],
                         "dtype_adjustment_bytes": sizes["dtype_adjustment_bytes"],
                         "gpu_count": gpus,

@@ -74,7 +74,7 @@ The full pool is the original number of routed experts per MoE layer. You can ke
 | [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 | 18–288 | 53.03–584.77 |
 | [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 | 24–384 | 224.31–476.58 |
 
-[Recommended sizes](docs/INFERENCE.md#recommended-export-budgets) · [GPU memory](docs/MEMORY.md) · [All 71 measurements](results/budgets.csv)
+[Recommended sizes](docs/INFERENCE.md#recommended-export-budgets) · [GPU memory](docs/MEMORY.md) · [All 71 measurements](results/budgets.csv) · [How to read the results](results/README.md)
 
 <a name="quick-start"></a>
 

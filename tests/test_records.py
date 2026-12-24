@@ -4,6 +4,7 @@ import csv
 import json
 import os
 import re
+import runpy
 import subprocess
 import sys
 from pathlib import Path
@@ -19,23 +20,30 @@ def table(name):
         return list(csv.DictReader(file))
 
 
+def test_budget_table_matches_generator(capsys):
+    runpy.run_path(str(ROOT / "examples/budget_table.py"), run_name="__main__")
+    assert capsys.readouterr().out == (RESULTS_DIR / "budgets.csv").read_text(encoding="utf-8")
+
+
 def test_planner_reports_only_measured_scores():
     names = {info["name"]: key for key, info in MODELS.items()}
     scores = {(names[r["model"]], int(r["experts"])): r for r in table("budgets.csv")}
+    loads = {int(r["experts"]): float(r["model_gib_per_gpu"]) for r in table("qwen4/memory.csv")}
     assert len(scores) == 71
     for key, model in MODELS.items():
+        full = tensor_bytes(key, model["experts"])
         counts = range(min(model["widths"]), model["experts"] + 1)
         for item in plan(key, counts):
             measured = scores.get((key, item["experts"]))
             if measured is None:
                 assert item["mean"] is None and item["load_gib_per_gpu"] is None
                 continue
-            assert item["tensor_bytes"] == int(measured["tensor_bytes"])
+            saved = 100 * (1 - item["tensor_bytes"] / full)
+            assert measured["weight_saved_pct"] == f"{saved:.1f}"
             assert measured["mean9"] == f"{item['mean']:.2f}"
             assert measured["weight_gib"] == f"{item['weight_gib']:.2f}"
-            gpu = measured["model_load_gib_per_gpu_tp2_ngram_cpu"]
-            assert item["load_gib_per_gpu"] == (float(gpu) if gpu else None)
-            assert item["sampled_width"] == (measured["training_width"] == "True")
+            assert item["load_gib_per_gpu"] == (loads[item["experts"]] if key == "q4" else None)
+            assert measured["sampled_in_training"] == str(item["sampled_width"])
 
 
 def test_display_scores_use_published_precision():
@@ -44,12 +52,13 @@ def test_display_scores_use_published_precision():
     assert len(rows) == 71
     scores = {(r["model"], int(r["experts"])): r for r in rows}
     means = {r["model"]: r for r in table("means.csv")}
-    for model in RESULTS.values():
+    for key, model in RESULTS.items():
         teacher = model["teacher"]
         for point in model["rows"]:
             row = scores[model["name"], point["b"]]
             assert [row[t] for t in tasks] == [f"{v:.2f}" for v in point["tasks"]]
-            assert row["frozen_full_mean9"] == f"{teacher:.2f}"
+            assert point["tensor_bytes"] == tensor_bytes(key, point["b"])
+            assert row["pretrained_mean9"] == f"{teacher:.2f}"
             assert row["score_retained_pct"] == f"{100 * point['y'] / teacher:.1f}"
         half = scores[model["name"], model["total"] // 2]
         summary = means[model["name"]]
