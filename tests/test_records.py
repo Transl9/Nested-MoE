@@ -73,6 +73,15 @@ def test_display_scores_use_published_precision():
             assert row["score_retained_pct"] == f"{100 * point['y'] / teacher:.1f}"
         half = scores[model["name"], model["total"] // 2]
         summary = means[model["name"]]
+        assert summary["pretrained_mean9"] == f"{teacher:.2f}"
+        assert summary["frozen_stage1"] == f"{model['frozen']:.2f}"
+        for col, field in (
+            ("star_elastic", "star"),
+            ("mose", "mose"),
+            ("sandwich_kd", "sandwich"),
+        ):
+            expected = "" if field not in model else f"{model[field]:.2f}"
+            assert summary[col] == expected
         assert summary["half_score_retained_pct"] == half["score_retained_pct"]
         assert summary["nested_moe"] == f"{model['mean']:.2f}"
 
