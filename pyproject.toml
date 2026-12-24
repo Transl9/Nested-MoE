@@ -14,11 +14,12 @@ dependencies = []
 
 [project.optional-dependencies]
 hub = ["huggingface_hub>=1.10,<3", "hf_xet>=1.4.3,<2", "filelock>=3.12"]
-infer = ["torch>=2.10", "transformers>=5.27.1,<6", "accelerate>=1.10", "tiktoken>=0.12", "pillow>=11", "einops>=0.8", "blobfile>=3.0"]
+infer = ["torch>=2.10", "transformers>=5.27.1,<6", "accelerate>=1.10", "safetensors>=0.5", "tiktoken>=0.12", "pillow>=11", "einops>=0.8", "blobfile>=3.0"]
 vision = ["torchvision>=0.29.2"]
+deploy = ["huggingface_hub>=1.10,<3", "hf_xet>=1.4.3,<2", "filelock>=3.12", "torch>=2.10", "torchvision>=0.29.2", "transformers>=5.27.1,<6", "accelerate>=1.10", "safetensors>=0.5", "tiktoken>=0.12", "pillow>=11", "einops>=0.8", "blobfile>=3.0"]
 research = ["numpy>=1.24", "torch>=2.3"]
 train = ["torch>=2.16", "torchvision>=0.29.2", "transformers>=5.27.1,<6", "accelerate>=1.10", "safetensors>=0.8", "numpy>=1.24", "pillow>=11", "huggingface_hub>=1.10,<3", "tiktoken>=0.12", "einops>=0.8", "blobfile>=3.0"]
-test = ["torchvision>=0.29.2", "accelerate>=1.10", "huggingface_hub>=1.10,<3", "hf_xet>=1.4.3,<2", "filelock>=3.12", "pytest>=8", "numpy>=1.24", "safetensors>=0.5", "torch>=2.10", "transformers>=5.27.1,<6", "pillow>=11"]
+test = ["torchvision>=0.29.2", "accelerate>=1.10", "huggingface_hub>=1.10,<3", "hf_xet>=1.4.3,<2", "filelock>=3.12", "pytest>=8", "numpy>=1.24", "safetensors>=0.5", "torch>=2.10", "transformers>=5.27.1,<6", "pillow>=11", "tiktoken>=0.12", "einops>=0.8", "blobfile>=3.0"]
 
 [project.scripts]
 nmoe = "nmoe.cli:main"

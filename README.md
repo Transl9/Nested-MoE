@@ -82,12 +82,12 @@ The full pool is the original number of routed experts per MoE layer. You can ke
 
 ## 🚀 Quick start
 
-Use `nmoe plan` to choose a size before downloading weights. This example sets aside **24 GiB for weights**. The KV cache and runtime need additional memory.
+Use `nmoe plan` to choose a size before downloading weights. Python 3.11+ is recommended for inference (offline planning and local export also work on Python 3.10). This example sets aside **24 GiB for weights**. The KV cache and runtime need additional memory.
 
 ```bash
 git clone https://github.com/Transl9/Nested-MoE.git
 cd Nested-MoE
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 nmoe plan --model Qwen3.5-35B-A3B --max-gib 24
@@ -97,10 +97,10 @@ The largest tested model that fits has **64 experts per layer** and **20.36 GiB*
 
 To try training and export without downloading weights, run the [CPU example](docs/VALIDATION.md#cpu-check).
 
-Export the 64-expert model and try it on the sample chart. The first export downloads all 65.41 GiB, one shard at a time.
+Export the 64-expert model and try it on the sample chart. First install a [PyTorch](https://pytorch.org/get-started/locally/) build matching your hardware if needed, then install the deployment extras (`'.[deploy]'`, equivalent to `'.[hub,infer,vision]'`). The first export downloads all 65.41 GiB, one shard at a time.
 
 ```bash
-python -m pip install '.[hub,infer,vision]'
+python -m pip install '.[deploy]'
 nmoe download --model Qwen3.5-35B-A3B \
   --experts 64 --resume --output exports
 nmoe run --source exports/M64 --image examples/chart.png \

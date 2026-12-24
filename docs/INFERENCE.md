@@ -7,13 +7,13 @@
 Use Python 3.11 or newer for inference. The Transformers version required by these models does not install on Python 3.10. The downloader, planner and local exporter also work on Python 3.10. The last two have no third-party dependencies. Use a fresh virtual environment, a 64-bit OS and a filesystem that supports large files. These commands assume a POSIX shell in the repository root.
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install '.[hub]'
 nmoe list
 ```
 
-To run a prompt, install a compatible [PyTorch build](https://pytorch.org/get-started/locally/) for the host first, then install the inference dependencies.
+To run a prompt, install a compatible [PyTorch build](https://pytorch.org/get-started/locally/) for the host first, then install the inference dependencies (or `python -m pip install '.[deploy]'` to install `hub`, `infer` and `vision` together).
 
 ```bash
 python -m pip install '.[infer,vision]'

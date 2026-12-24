@@ -7,13 +7,13 @@
 推理请使用 Python 3.11 或更新版本。这些模型依赖的 Transformers 版本不支持 Python 3.10。下载、估算和本地导出也支持 Python 3.10，后两项不依赖第三方软件包。建议使用干净的虚拟环境、64 位操作系统和支持大文件的文件系统。以下命令均在仓库根目录的 POSIX shell 中运行。
 
 ```bash
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install '.[hub]'
 nmoe list
 ```
 
-如需推理，先安装与机器匹配的 [PyTorch](https://pytorch.org/get-started/locally/)，再安装推理依赖。
+如需推理，先安装与机器匹配的 [PyTorch](https://pytorch.org/get-started/locally/)，再安装推理依赖（也可一步执行 `python -m pip install '.[deploy]'` 同时安装 `hub`、`infer` 和 `vision`）。
 
 ```bash
 python -m pip install '.[infer,vision]'

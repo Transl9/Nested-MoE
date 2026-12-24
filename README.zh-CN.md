@@ -82,12 +82,12 @@
 
 ## 🚀 快速开始
 
-下载前先用 `nmoe plan` 选档。这里为权重预留 **24 GiB**，KV 缓存和其他运行开销另算。
+下载前先用 `nmoe plan` 选档。推理建议使用 Python 3.11 及以上版本（离线选档和本地导出也兼容 Python 3.10）。这里为权重预留 **24 GiB**，KV 缓存和其他运行开销另算。
 
 ```bash
 git clone https://github.com/Transl9/Nested-MoE.git
 cd Nested-MoE
-python3.11 -m venv .venv
+python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install .
 nmoe plan --model Qwen3.5-35B-A3B --max-gib 24
@@ -97,10 +97,10 @@ nmoe plan --model Qwen3.5-35B-A3B --max-gib 24
 
 也可以运行 [CPU 小模型示例](docs/VALIDATION.zh-CN.md#cpu-自检)，无需下载权重就能试跑训练和导出。
 
-导出 64 专家版，用示例图表试跑一次。首次导出会逐个读取完整模型的所有分片，共需下载 65.41 GiB。
+导出 64 专家版，用示例图表试跑一次。如需指定 CUDA 或 CPU 版本，请先安装与本机匹配的 [PyTorch](https://pytorch.org/get-started/locally/)，再安装部署依赖（`'.[deploy]'` 等价于 `'.[hub,infer,vision]'`）。首次导出会逐个读取完整模型的所有分片，共需下载 65.41 GiB。
 
 ```bash
-python -m pip install '.[hub,infer,vision]'
+python -m pip install '.[deploy]'
 nmoe download --model Qwen3.5-35B-A3B \
   --experts 64 --resume --output exports
 nmoe run --source exports/M64 --image examples/chart.png \
