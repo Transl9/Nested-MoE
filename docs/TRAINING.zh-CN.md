@@ -1,6 +1,6 @@
 # 从预训练模型开始训练 Nested-MoE
 
-[English](TRAINING.md) · [推理显存](MEMORY.zh-CN.md) · [训练显存](#训练显存与存储) · [下载与推理](INFERENCE.zh-CN.md) · [方法](METHODS.zh-CN.md)
+[English](TRAINING.md) · [首页](../README.zh-CN.md) · [推理显存](MEMORY.zh-CN.md) · [训练显存](#训练显存与存储) · [下载与推理](INFERENCE.zh-CN.md) · [方法](METHODS.zh-CN.md)
 
 只做推理可以直接看[快速开始](../README.zh-CN.md#快速开始)。权重中已附上每层的专家顺序，导出时无需重新训练或校准。
 

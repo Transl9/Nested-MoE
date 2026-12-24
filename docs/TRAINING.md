@@ -1,6 +1,6 @@
 # Train a Nested-MoE on your own images
 
-[简体中文](TRAINING.zh-CN.md) · [Deployment](INFERENCE.md) · [Memory](MEMORY.md) · [Method](METHODS.md)
+[简体中文](TRAINING.zh-CN.md) · [Home](../README.md) · [Deployment](INFERENCE.md) · [Memory](MEMORY.md) · [Method](METHODS.md)
 
 **For inference**, go straight to [download and export](INFERENCE.md#download-and-export). Each checkpoint includes the expert order for every layer, so you can export a smaller model without retraining or recalibration.
 

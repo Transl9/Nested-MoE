@@ -15,7 +15,7 @@
 | 下 4 | [Galaxy Z Fold6](https://news.samsung.com/global/samsung-galaxy-z-fold-6-and-z-flip-6-elevate-galaxy-ai-to-new-heights) · [产品图](https://api.samsungmobilepress.com/media-assets/galaxy-z-fold6) | 12 GB |
 | 下 5 | [Galaxy S25](https://news.samsung.com/sg/samsung-galaxy-s25-series-sets-the-standard-of-ai-phone-as-a-true-ai-companion) · [产品图](https://api.samsungmobilepress.com/media-assets/galaxy-s25) | 12 GB |
 
-沿用 Nested-MoE 影片工程的矢量标志、Eurostile 轮廓字和产品图。GLM 模型使用 [Z.ai 官方 GitHub 组织](https://github.com/zai-org) 的[黑底白 Z 头像](https://avatars.githubusercontent.com/u/223098841)，与 [Z.ai 官网图标](https://z-cdn.chatglm.cn/z-ai/static/logo.svg) 的标识一致。Qwen 和 DeepSeek 的图形来自 [Lobe Icons](https://github.com/lobehub/lobe-icons)，原许可见 [LobeIcons-LICENSE.txt](../marks/LICENSE)。英文合成旁白沿用 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) 声线。阵列动画、曲线与配乐由本地脚本生成。
+沿用 Nested-MoE 影片工程的矢量标志、Eurostile 轮廓字和产品图。GLM 模型使用 [Z.ai 官方 GitHub 组织](https://github.com/zai-org) 的[黑底白 Z 头像](https://avatars.githubusercontent.com/u/223098841)，与 [Z.ai 官网图标](https://z-cdn.chatglm.cn/z-ai/static/logo.svg) 的标识一致。Qwen 和 DeepSeek 的图形来自 [Lobe Icons](https://github.com/lobehub/lobe-icons)，原许可见 [marks/LICENSE](../marks/LICENSE)。英文合成旁白沿用 [Kokoro](https://huggingface.co/hexgrad/Kokoro-82M) 声线。阵列动画、曲线与配乐由本地脚本生成。
 
 
-网页展示两条来自论文附录的诊断样例，使用投稿补充页面中的草莓和镜面反射插图，原题、所用层宽与训练步数和预印本附录一致。
+网页展示两条来自论文附录的诊断样例（草莓与镜面反射插图），原题、所用层宽与训练步数均与 arXiv 预印本附录一致。
