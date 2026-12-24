@@ -4,7 +4,7 @@ import csv
 import sys
 
 from nmoe.catalog import MODELS, plan
-from nmoe.memory import placement
+from nmoe.memory import GIB, placement
 
 
 def generate():
@@ -16,15 +16,14 @@ def generate():
                     yield {
                         "model": MODELS[key]["name"],
                         "experts": row["experts"],
-                        "sampled_in_training": row["sampled_width"],
+                        "gpus": gpus,
+                        "largest_gpu_gib": f"{sizes['largest_gpu_gib']:.2f}",
+                        "weight_gib": f"{row['weight_gib']:.2f}",
+                        "cpu_table_gib": f"{sizes['host_table_bytes'] / GIB:.2f}",
+                        "cpu_ngram": mapped,
                         "mean9": f"{row['mean']:.2f}",
-                        "checkpoint_bytes": row["tensor_bytes"],
-                        "dtype_adjustment_bytes": sizes["dtype_adjustment_bytes"],
-                        "gpu_count": gpus,
+                        "sampled_in_training": row["sampled_width"],
                         "placement": sizes["placement"],
-                        "cpu_table_bytes": sizes["host_table_bytes"],
-                        "largest_gpu_weight_bytes": max(sizes["gpu_tensor_bytes"]),
-                        "largest_gpu_weight_GiB": f"{sizes['largest_gpu_gib']:.2f}",
                     }
 
 

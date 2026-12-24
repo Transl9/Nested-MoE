@@ -30,7 +30,7 @@ nmoe memory --model DeepSeek-V4.1-Flash --gpus 4 --experts 96 144 192 384
 
 **还要预留主存。** 表中 Qwen4 和 Qwen3.8 的配置使用 `--mmap-ngram`，需要较快的本地存储。CPU 为 Qwen4 映射 **38.15 GiB**，为 Qwen3.8 映射 **95.37 GiB**。每份导出权重仍含完整的 n-gram 表。处理器、映射页、加载和传输还会占用主存。查表速度取决于访问局部性、存储速度和主机到显卡的带宽。若要把表留在显卡上，估算时去掉该选项。
 
-在本项目测试的 Transformers 版本中，**GLM** 每个模块的两组超连接投影以 BF16 加载，专家路由器以 FP32 加载。每层保留 18 个专家时，文件中的张量占 53.09 GiB，加载后预计占 53.03 GiB。保留全部专家时，加载后的张量反而比存储时多 27 MiB。`dtype_adjustment_bytes` 记录整个模型因数据类型变化产生的差额。以上推算只考虑参数类型，CUDA 分配器可能需要更多空间。
+在本项目测试的 Transformers 版本中，**GLM** 每个模块的两组超连接投影以 BF16 加载，专家路由器以 FP32 加载。每层保留 18 个专家时，文件中的张量占 53.09 GiB，加载后预计占 53.03 GiB。保留全部专家时，加载后的张量反而比存储时多 27 MiB。`nmoe memory --json` 中的 `dtype_adjustment_bytes` 记录整个模型因数据类型变化产生的差额。以上推算只考虑参数类型，CUDA 分配器可能需要更多空间。
 
 [完整表格](../results/device-memory.csv)列出 71 个已评测尺寸的 376 种放置方案。运行 `python examples/memory_table.py > results/device-memory.csv` 可重新生成表格。给 `nmoe memory` 加上 `--json` 可查看每张卡的字节数和解码层分配。若要限制**整个模型的权重体积**，用 `nmoe plan --max-gib`。
 
