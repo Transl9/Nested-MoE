@@ -47,6 +47,6 @@ python -m pip install .
 python results/qwen4/reproduce.py
 ```
 
-The script recomputes the 15 means from the [nine benchmark scores](../budgets.csv) and compares each of the seven midpoints with its neighbors. The confidence interval above comes from 10,000 stratified paired resamples of the original evaluation. Aggregate scores alone cannot reproduce that interval.
+The script recomputes all 15 means from the [higher-precision benchmark scores](../../src/nmoe/results.json), checks the [two-decimal table](../budgets.csv) and compares each of the seven midpoints with its neighbors. The confidence interval above comes from 10,000 stratified paired resamples of the original evaluation. Aggregate scores alone cannot reproduce that interval.
 
 [Experiment settings](recipe.json) · [Training draws](draws.csv) · [Weight sizes and expert ID checksums](../layouts.csv)

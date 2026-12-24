@@ -37,6 +37,8 @@ The reference checks used Linux, Python 3.11, torch 2.16.0 CPU, torchvision 0.29
 | DeepSeek-V4.1-Flash | 24, 48, 72, 96, 144, 192, 288, 384 |
 | Qwen4-35B-A3B | 16, 32, 48, 64, 96, 128, 192, 256 |
 
+`weight_gib` gives the exported weight size. `mean9` weights all nine benchmarks equally, and `score_retained_pct` expresses that mean as a percentage of the original full model’s mean. For example, Qwen3.5-35B-A3B with 128 experts per layer uses 35.37 GiB of weights and scores 70.97, retaining 97.1% of the original score. Use the [higher-precision scores](../src/nmoe/results.json) for calculations.
+
 ### Seven intermediate sizes on Qwen4
 
 Over 125 updates, training sampled two sizes per step. None of those 250 draws selected **24, 40, 56, 80, 112, 160 or 224** experts per layer. We exported all seven sizes from the same checkpoint using the original expert order, with no further calibration or training.

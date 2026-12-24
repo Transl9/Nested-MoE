@@ -70,13 +70,13 @@ def main():
             raise ValueError(f"Inconsistent memory measurements at {b} experts.")
         assert (row["training_width"] == "True") == (rec["draws"] > 0)
 
-    scores = [[float(row[t]) for t in tasks] for row in rows]
+    # Compute with the published precision. The CSV rounds each cell for display.
+    scores = [rec["tasks"] for rec in RESULTS["q4"]["rows"]]
     means = [fmean(row) for row in scores]
     for row, values, mean, rec in zip(rows, scores, means, RESULTS["q4"]["rows"], strict=True):
-        # The task scores and the reported mean were rounded independently.
         if (
-            values != rec["tasks"]
-            or float(row["mean9"]) != rec["y"]
+            [row[t] for t in tasks] != [f"{v:.2f}" for v in values]
+            or row["mean9"] != f"{rec['y']:.2f}"
             or abs(mean - rec["y"]) > 1e-5
         ):
             raise ValueError(f"Inconsistent scores at {row['experts']} experts.")

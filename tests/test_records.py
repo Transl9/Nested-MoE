@@ -8,14 +8,14 @@ import subprocess
 import sys
 from pathlib import Path
 
-from nmoe.catalog import MODELS, model_id, plan, tensor_bytes
+from nmoe.catalog import MODELS, RESULTS, model_id, plan, tensor_bytes
 
 ROOT = Path(__file__).resolve().parents[1]
-RESULTS = ROOT / "results"
+RESULTS_DIR = ROOT / "results"
 
 
 def table(name):
-    with (RESULTS / name).open(encoding="utf-8", newline="") as file:
+    with (RESULTS_DIR / name).open(encoding="utf-8", newline="") as file:
         return list(csv.DictReader(file))
 
 
@@ -31,10 +31,30 @@ def test_planner_reports_only_measured_scores():
                 assert item["mean"] is None and item["load_gib_per_gpu"] is None
                 continue
             assert item["tensor_bytes"] == int(measured["tensor_bytes"])
-            assert item["mean"] == float(measured["mean9"])
+            assert measured["mean9"] == f"{item['mean']:.2f}"
+            assert measured["weight_gib"] == f"{item['weight_gib']:.2f}"
             gpu = measured["model_load_gib_per_gpu_tp2_ngram_cpu"]
             assert item["load_gib_per_gpu"] == (float(gpu) if gpu else None)
             assert item["sampled_width"] == (measured["training_width"] == "True")
+
+
+def test_display_scores_use_published_precision():
+    tasks = json.loads((RESULTS_DIR / "qwen4/recipe.json").read_text())["evaluation"]["datasets"]
+    rows = table("budgets.csv")
+    assert len(rows) == 71
+    scores = {(r["model"], int(r["experts"])): r for r in rows}
+    means = {r["model"]: r for r in table("means.csv")}
+    for model in RESULTS.values():
+        teacher = model["teacher"]
+        for point in model["rows"]:
+            row = scores[model["name"], point["b"]]
+            assert [row[t] for t in tasks] == [f"{v:.2f}" for v in point["tasks"]]
+            assert row["frozen_full_mean9"] == f"{teacher:.2f}"
+            assert row["score_retained_pct"] == f"{100 * point['y'] / teacher:.1f}"
+        half = scores[model["name"], model["total"] // 2]
+        summary = means[model["name"]]
+        assert summary["half_score_retained_pct"] == half["score_retained_pct"]
+        assert summary["nested_moe"] == f"{model['mean']:.2f}"
 
 
 def test_layouts_and_export_manifests():
@@ -65,7 +85,7 @@ def test_layouts_and_export_manifests():
 def test_qwen4_summary_without_optional_dependencies():
     # Running with -S also excludes user packages. Point solely at the source tree.
     result = subprocess.run(
-        [sys.executable, "-S", RESULTS / "qwen4" / "reproduce.py"],
+        [sys.executable, "-S", RESULTS_DIR / "qwen4" / "reproduce.py"],
         env=dict(os.environ, PYTHONPATH=str(ROOT / "src")),
         check=True,
         capture_output=True,
