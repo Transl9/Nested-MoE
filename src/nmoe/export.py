@@ -208,7 +208,20 @@ def export(model, source, output, experts, *, dry_run=False, progress=None):
 def verify(directory, *, fast=False):
     """Check the layout and provenance. By default, re-hash every output file."""
     p = Path(directory)
-    record = read_json(p / "export_manifest.json")
+    if not p.is_dir():
+        raise FileNotFoundError(f"Export directory does not exist: {p}")
+    manifest_path = p / "export_manifest.json"
+    if not manifest_path.is_file():
+        if (p / "config.json").is_file() and (p / ORDER).is_file():
+            raise FileNotFoundError(
+                f"Missing export_manifest.json in {p}. This looks like a full checkpoint; "
+                "pass --model MODEL to verify a full source, or export a subnet with "
+                "'nmoe export'."
+            )
+        raise FileNotFoundError(
+            f"Not a valid Nested-MoE export directory (missing export_manifest.json): {p}"
+        )
+    record = read_json(manifest_path)
     model, count = record["model"], record["experts"]
     spec = get_model(model)
     check_widths(model, [count])

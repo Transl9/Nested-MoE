@@ -91,3 +91,34 @@ def test_exact_limit_before_rounding():
     assert row["experts"] == 144
     (row,) = estimates("ds41", gpus=4, gib=96)
     assert row["experts"] == 192
+
+
+def test_memory_limit_hints():
+    with pytest.raises(ValueError) as q4_recoverable:
+        estimates("q4", gib=24, reserve=4)
+    msg = str(q4_recoverable.value)
+    assert "20.00 GiB" in msg
+    assert "--mmap-ngram" in msg
+    assert "38.15 GiB" in msg
+    assert "56 experts" in msg and "19.19 GiB" in msg
+
+    with pytest.raises(ValueError) as q4_too_small:
+        estimates("q4", gib=10, reserve=4)
+    msg = str(q4_too_small.value)
+    assert "Try --mmap-ngram" not in msg
+    assert "6.00 GiB" in msg
+    assert "47.96 GiB" in msg and "9.81 GiB" in msg and "38.15 GiB" in msg
+
+    with pytest.raises(ValueError) as q38_recoverable:
+        estimates("q38", gib=32, reserve=4)
+    msg = str(q38_recoverable.value)
+    assert "28.00 GiB" in msg
+    assert "--mmap-ngram" in msg
+    assert "95.37 GiB" in msg
+    assert "32 experts" in msg and "24.00 GiB" in msg
+
+    with pytest.raises(ValueError) as q35_small:
+        estimates("q35", gib=10, reserve=4)
+    msg = str(q35_small.value)
+    assert "--mmap-ngram" not in msg
+    assert "6.00 GiB" in msg and "9.11 GiB" in msg

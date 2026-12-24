@@ -81,7 +81,9 @@ def download(
         from huggingface_hub import HfApi, hf_hub_download
         from huggingface_hub.errors import HfHubHTTPError
     except ImportError as e:
-        raise RuntimeError("Install the hub extra first: pip install -e '.[hub]'") from e
+        raise RuntimeError(
+            "Install the hub extra first: python -m pip install '.[hub]'"
+        ) from e
     model = model_key(model)
     spec = get_model(model)
     if experts is None and resume:

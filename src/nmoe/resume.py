@@ -10,7 +10,12 @@ from .checkpoint import INDEX, read_header, read_json, sha256, validate_header, 
 @contextmanager
 def progress_folder(target, model, commit):
     """Prevent two streams from updating the same set of receipts concurrently."""
-    from filelock import FileLock, Timeout
+    try:
+        from filelock import FileLock, Timeout
+    except ImportError as e:
+        raise RuntimeError(
+            "Install the hub extra first: python -m pip install '.[hub]'"
+        ) from e
 
     root = target.with_name(f".{target.name}.{model}.{commit[:12]}.partial")
     lock = root / ".lock"

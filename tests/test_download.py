@@ -377,3 +377,23 @@ def test_range_corruption_never_published(tmp_path, monkeypatch, failure):
             partial_dir=tmp_path,
         )
     assert not dst.exists() and other.read_bytes() == b"original"
+
+
+def test_missing_hub_dependencies_report_hub_extra(tmp_path, monkeypatch, capsys):
+    import sys
+
+    from nmoe.cli import main
+    from nmoe.resume import progress_folder
+
+    monkeypatch.setitem(sys.modules, "huggingface_hub", None)
+    with pytest.raises(SystemExit) as hub_err:
+        main(["download", "--model", "q4", "--dry-run"])
+    assert hub_err.value.code == 2
+    err = capsys.readouterr().err
+    assert "python -m pip install '.[hub]'" in err
+    assert "PyTorch" not in err and "-e " not in err
+
+    monkeypatch.setitem(sys.modules, "filelock", None)
+    with pytest.raises(RuntimeError, match=r"python -m pip install '\.\[hub\]'"):
+        with progress_folder(tmp_path / "M80", "q4", COMMIT):
+            pass

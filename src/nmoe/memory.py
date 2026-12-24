@@ -156,14 +156,45 @@ def estimates(
             for n in range(min(spec["widths"]), spec["experts"] + 1)
             if model != "ds41" or not n % gpus
         ]
+    candidates = []
     rows = []
     for row in plan(model, experts):
         memory = placement(model, row["experts"], gpus, mmap_ngram)
+        candidates.append((row, memory))
         if gib is not None and memory["largest_gpu_gib"] + reserve > gib:
             continue
         rows.append({**row, **memory, "reserve_gib": reserve})
     if not rows:
-        raise ValueError("No supported placement within this weight allowance.")
+        if gib is None or not candidates:
+            raise ValueError("No supported placement within this weight allowance.")
+        available = gib - reserve
+        min_gpu = min(m["largest_gpu_gib"] for _, m in candidates)
+        if not mmap_ngram and LAYOUTS[model].get("ngram"):
+            alt = [(r, placement(model, r["experts"], gpus, True)) for r, _ in candidates]
+            host_gib = alt[0][1]["host_table_bytes"] / GIB
+            fitting = [
+                (r["experts"], m["largest_gpu_gib"])
+                for r, m in alt
+                if m["largest_gpu_gib"] + reserve <= gib
+            ]
+            if fitting:
+                best_n, best_gib = max(fitting, key=lambda item: item[0])
+                raise ValueError(
+                    f"No supported placement fits the available {available:.2f} GiB of GPU "
+                    f"memory. Try --mmap-ngram to place the {host_gib:.2f} GiB n-gram table "
+                    f"in host memory (fits up to {best_n} experts, {best_gib:.2f} GiB of "
+                    "GPU weights)."
+                )
+            min_alt = min(m["largest_gpu_gib"] for _, m in alt)
+            raise ValueError(
+                f"No supported placement fits the available {available:.2f} GiB of GPU "
+                f"memory. Smallest candidate needs {min_gpu:.2f} GiB of GPU weights, or "
+                f"{min_alt:.2f} GiB with --mmap-ngram ({host_gib:.2f} GiB host memory)."
+            )
+        raise ValueError(
+            f"No supported placement fits the available {available:.2f} GiB of GPU memory "
+            f"(smallest candidate needs {min_gpu:.2f} GiB of GPU weights)."
+        )
     return [max(rows, key=lambda r: r["experts"])] if gib is not None else rows
 
 

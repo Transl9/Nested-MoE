@@ -334,3 +334,31 @@ def test_new_recovery_carries_its_own_order(tmp_path, key):
     write_json(out / "expert_order.json", meta)
     with pytest.raises(ValueError, match="order"):
         verify(out, fast=True)
+
+
+def test_verify_and_run_directory_errors(tmp_path):
+    from nmoe.inference import generate
+
+    full = tmp_path / "full"
+    checkpoint(full, "q35")
+    with pytest.raises(FileNotFoundError, match="--model MODEL"):
+        verify(full)
+    with pytest.raises(FileNotFoundError, match="'nmoe run' requires an exported"):
+        generate(full, "hello")
+
+    exported = tmp_path / "exports"
+    export("q35", full, exported, [32])
+    assert verify(exported / "M32")["experts"] == 32
+
+    invalid = tmp_path / "plain"
+    invalid.mkdir()
+    with pytest.raises(FileNotFoundError, match="Not a valid Nested-MoE export directory"):
+        verify(invalid)
+    with pytest.raises(FileNotFoundError, match="Not a valid Nested-MoE export directory"):
+        generate(invalid, "hello")
+
+    missing = tmp_path / "does-not-exist"
+    with pytest.raises(FileNotFoundError, match="does not exist"):
+        verify(missing)
+    with pytest.raises(FileNotFoundError, match="does not exist"):
+        generate(missing, "hello")

@@ -130,12 +130,24 @@ def generate(
     profile=False,
 ):
     """Deterministic single-request example. Use a serving engine for throughput."""
-    import torch
-
     if max_new_tokens <= 0 or not prompt.strip():
         raise ValueError("Provide text and a positive token limit.")
-    directory = Path(directory).resolve(strict=True)
+    path = Path(directory).expanduser()
+    if not path.is_dir():
+        raise FileNotFoundError(f"Export directory does not exist: {path}")
+    directory = path.resolve(strict=True)
+    if not (directory / "export_manifest.json").is_file():
+        if (directory / "config.json").is_file() and (directory / "expert_order.json").is_file():
+            raise FileNotFoundError(
+                f"Missing export_manifest.json in {directory}. 'nmoe run' requires an "
+                "exported M<count> directory; export one first with 'nmoe export'."
+            )
+        raise FileNotFoundError(
+            f"Not a valid Nested-MoE export directory (missing export_manifest.json): {directory}"
+        )
     info = verify(directory, fast=True)
+    import torch
+
     model = info["model"]
     if mmap_ngram and (
         model not in ("q4", "q38")
