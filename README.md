@@ -61,7 +61,7 @@ We rank the experts in each layer of the frozen model. The 64-expert model uses 
 
 ## 🤗 Checkpoints
 
-The full pool is the original number of routed experts per MoE layer. You can keep any whole number within the listed range. [VRAM estimates](results/device-memory.csv) cover all weights on one GPU, excluding the KV cache and runtime overhead.
+The full pool is the original number of routed experts per MoE layer. You can keep any whole number within the listed range. [VRAM estimates](results/device-memory.csv) cover all weights loaded on one GPU, excluding the KV cache and runtime overhead. Because GLM casts select layers on load and DeepSeek’s native converter adds layout padding, those two rows differ slightly from the on-disk tensor sizes in [budgets.csv](results/budgets.csv).
 
 | Model on Hugging Face | Full pool | Kept per layer | VRAM for weights (GiB) |
 |---|---:|---:|---:|
@@ -73,6 +73,8 @@ The full pool is the original number of routed experts per MoE layer. You can ke
 | [Qwen3.8-Flash-Next](https://huggingface.co/Transl/Nested-MoE-Qwen3.8-Flash-Next) | 512 | 32–512 | 119.37–330.42 |
 | [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 | 18–288 | 53.03–584.77 |
 | [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 | 24–384 | 224.31–476.58 |
+
+> **Running on a smaller GPU?** With `--mmap-ngram`, GPU weight estimates start at **9.81 GiB** for Qwen4-35B-A3B (38.15 GiB host RAM for the n-gram table) and **24.00 GiB** for Qwen3.8-Flash-Next (95.37 GiB host RAM). Allow additional GPU memory for inference. [Find a model size for your GPU →](docs/MEMORY.md)
 
 [Recommended sizes](docs/INFERENCE.md#recommended-export-budgets) · [GPU memory](docs/MEMORY.md) · [All 71 measurements](results/budgets.csv) · [How to read the results](results/README.md)
 

@@ -61,7 +61,7 @@
 
 ## 🤗 模型权重
 
-表中只统计每个 MoE 层的路由专家。导出时，保留数量可取范围内的任意整数。[权重显存](results/device-memory.csv)按全部权重加载到单张 GPU 估算，KV 缓存和其他运行开销另计。
+表中只统计每个 MoE 层的路由专家。导出时，保留数量可取范围内的任意整数。[权重显存](results/device-memory.csv)按全部权重加载到单张 GPU 估算，KV 缓存和其他运行开销另计。GLM 加载时会转换部分层的精度，DeepSeek 原生转换会带来布局填充，因此这两行与 [budgets.csv](results/budgets.csv) 中的磁盘权重体积略有差异。
 
 | 模型（Hugging Face） | 每层专家总数 | 可选范围 | 权重显存 (GiB) |
 |---|---:|---:|---:|
@@ -73,6 +73,8 @@
 | [Qwen3.8-Flash-Next](https://huggingface.co/Transl/Nested-MoE-Qwen3.8-Flash-Next) | 512 | 32–512 | 119.37–330.42 |
 | [GLM-5.3-Flash](https://huggingface.co/Transl/Nested-MoE-GLM-5.3-Flash) | 288 | 18–288 | 53.03–584.77 |
 | [DeepSeek-V4.1-Flash](https://huggingface.co/Transl/Nested-MoE-DeepSeek-V4.1-Flash) | 384 | 24–384 | 224.31–476.58 |
+
+> **显存较小的 GPU？** 使用 `--mmap-ngram` 时，Qwen4-35B-A3B 的单卡权重显存估算从 **9.81 GiB** 起（n-gram 表占 38.15 GiB 主存），Qwen3.8-Flash-Next 从 **24.00 GiB** 起（占 95.37 GiB 主存）。实际推理需另留 KV 缓存和运行时显存。[按单卡显存选档 →](docs/MEMORY.zh-CN.md)
 
 [推荐导出档位](docs/INFERENCE.zh-CN.md#推荐导出档位) · [显存估算](docs/MEMORY.zh-CN.md) · [71 个实测结果](results/budgets.csv) · [结果表说明](results/README.zh-CN.md)
 
