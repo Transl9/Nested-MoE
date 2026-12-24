@@ -362,3 +362,14 @@ def test_verify_and_run_directory_errors(tmp_path):
         verify(missing)
     with pytest.raises(FileNotFoundError, match="does not exist"):
         generate(missing, "hello")
+
+
+def test_cli_version(capsys):
+    from nmoe import __version__
+    from nmoe.training.__main__ import main as train_main
+
+    for fn, prog in ((main, "nmoe"), (train_main, "nmoe-train")):
+        with pytest.raises(SystemExit) as e:
+            fn(["--version"])
+        assert e.value.code == 0
+        assert capsys.readouterr().out.strip() == f"{prog} {__version__}"

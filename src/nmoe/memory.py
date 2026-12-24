@@ -216,10 +216,24 @@ def device_map(model, count, gpus, mmap_ngram=False):
 
 
 def register(verbs):
-    show = verbs.add_parser("memory", help="estimate weight placement and leave VRAM headroom")
+    show = verbs.add_parser(
+        "memory",
+        help="estimate per-GPU weight placement and select under VRAM headroom",
+    )
     add_model(show)
-    show.add_argument("--experts", type=int, nargs="+")
-    show.add_argument("--gpus", type=int, default=1, choices=[1, 2, 4, 8])
+    show.add_argument(
+        "--experts",
+        type=int,
+        nargs="+",
+        help="expert counts per routed layer to estimate (with --gib, pick the largest that fits)",
+    )
+    show.add_argument(
+        "--gpus",
+        type=int,
+        default=1,
+        choices=[1, 2, 4, 8],
+        help="number of GPUs for static layer split or DeepSeek TP (default: 1)",
+    )
     show.add_argument(
         "--mmap-ngram", action="store_true", help="keep the Qwen n-gram table on CPU"
     )
@@ -227,8 +241,16 @@ def register(verbs):
         "--gib", type=float, help="largest eligible prefix under this per-card budget"
     )
     show.add_argument("--reserve-gib", type=float, default=0, help="per-card runtime allowance")
-    show.add_argument("--any-count", action="store_true")
-    show.add_argument("--json", action="store_true")
+    show.add_argument(
+        "--any-count",
+        action="store_true",
+        help="search all supported expert counts instead of benchmarked sizes only",
+    )
+    show.add_argument(
+        "--json",
+        action="store_true",
+        help="print full placement estimates and exact byte counts as JSON",
+    )
 
 
 def display(args):
