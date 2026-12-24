@@ -286,8 +286,12 @@ def main(argv=None):
         else:
             _report(verify(args.directory, fast=args.fast))
     except ImportError as exc:
-        root.error(
-            f"{exc}. For generation, install a compatible PyTorch build and '.[infer,vision]'."
+        print(
+            f"nmoe: error: {exc}. For generation, install a compatible PyTorch build "
+            "and '.[infer,vision]'.",
+            file=sys.stderr,
         )
+        raise SystemExit(1) from None
     except (OSError, ValueError, KeyError, RuntimeError, TypeError) as exc:
-        root.error(str(exc))
+        print(f"nmoe: error: {exc}", file=sys.stderr)
+        raise SystemExit(1) from None

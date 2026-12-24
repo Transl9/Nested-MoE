@@ -388,9 +388,10 @@ def test_missing_hub_dependencies_report_hub_extra(tmp_path, monkeypatch, capsys
     monkeypatch.setitem(sys.modules, "huggingface_hub", None)
     with pytest.raises(SystemExit) as hub_err:
         main(["download", "--model", "q4", "--dry-run"])
-    assert hub_err.value.code == 2
+    assert hub_err.value.code == 1
     err = capsys.readouterr().err
     assert "python -m pip install '.[hub]'" in err
+    assert "usage:" not in err
     assert "PyTorch" not in err and "-e " not in err
 
     monkeypatch.setitem(sys.modules, "filelock", None)

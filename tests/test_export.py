@@ -373,3 +373,34 @@ def test_cli_version(capsys):
             fn(["--version"])
         assert e.value.code == 0
         assert capsys.readouterr().out.strip() == f"{prog} {__version__}"
+
+
+def test_cli_exit_codes(tmp_path, capsys):
+    # Argument errors return exit code 2 with usage.
+    for argv in (
+        ["export", "--model", "q4", "--source", "missing", "--experts", "40"],
+        ["plan", "--model", "not-a-model"],
+    ):
+        with pytest.raises(SystemExit) as e:
+            main(argv)
+        assert e.value.code == 2
+        assert "usage:" in capsys.readouterr().err
+
+    # Runtime failures (missing path, failed verification) return exit code 1 without usage.
+    with pytest.raises(SystemExit) as missing:
+        main(["verify", str(tmp_path / "does-not-exist")])
+    assert missing.value.code == 1
+    err = capsys.readouterr().err
+    assert "usage:" not in err and "does not exist" in err
+
+    full = tmp_path / "full"
+    checkpoint(full, "q35")
+    out = tmp_path / "out"
+    export("q35", full, out, [32])
+    m32 = out / "M32"
+    (m32 / "config.json").write_text("{}\n", encoding="utf-8")
+    with pytest.raises(SystemExit) as corrupt:
+        main(["verify", str(m32)])
+    assert corrupt.value.code == 1
+    err = capsys.readouterr().err
+    assert "usage:" not in err and err.startswith("nmoe: error:")
