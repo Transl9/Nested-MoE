@@ -159,9 +159,12 @@ def export(model, source, output, experts, *, dry_run=False, progress=None):
 
     Dry runs read the index and shard headers and return exact tensor byte counts.
     Inputs may be a full checkpoint or a verified export wider than every requested count.
+    When source is an existing M<count> export, model may be None to infer it from the
+    verified export manifest.
     """
-    model = model_key(model)
-    widths = check_widths(model, experts)
+    if model is not None:
+        model = model_key(model)
+        widths = check_widths(model, experts)
     src = Path(source).resolve(strict=True)
     record = src / "export_manifest.json"
     parent = None
@@ -169,7 +172,11 @@ def export(model, source, output, experts, *, dry_run=False, progress=None):
         if record.is_symlink():
             raise ValueError("Unexpected linked export manifest.")
         parent = read_json(record)
-        if parent["model"] != model:
+        inferred = model_key(parent["model"])
+        if model is None:
+            model = inferred
+            widths = check_widths(model, experts)
+        elif inferred != model:
             raise ValueError("The source export belongs to a different model.")
         check_widths(model, [parent["experts"]])
         if max(widths) >= parent["experts"]:
@@ -180,6 +187,8 @@ def export(model, source, output, experts, *, dry_run=False, progress=None):
         verify(src, fast=dry_run)
         if read_json(record) != parent:
             raise RuntimeError("Source manifest changed during verification.")
+    elif model is None:
+        raise ValueError("Supply --model when exporting from a full checkpoint.")
     info = _source(model, src, parent["experts"] if parent else None)
     if dry_run:
         return [_convert(model, src, info, b, None, progress, parent=parent) for b in widths]

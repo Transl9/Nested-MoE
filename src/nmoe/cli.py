@@ -63,7 +63,11 @@ def parser():
         help="with --experts, save and recheck converted shards across interrupted runs",
     )
     build = verbs.add_parser("export", help="export from a full or wider local checkpoint")
-    add_model(build)
+    add_model(
+        build,
+        required=False,
+        description="Model ID from 'nmoe list'. Optional when --source is an existing M<count> export.",
+    )
     build.add_argument(
         "--source", required=True, help="full checkpoint or a wider local M<count> export"
     )

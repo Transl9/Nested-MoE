@@ -404,3 +404,32 @@ def test_cli_exit_codes(tmp_path, capsys):
     assert corrupt.value.code == 1
     err = capsys.readouterr().err
     assert "usage:" not in err and err.startswith("nmoe: error:")
+
+
+def test_export_infers_model_only_from_verified_manifest(tmp_path, capsys):
+    full = tmp_path / "full"
+    checkpoint(full, "q35")
+    direct = tmp_path / "direct"
+    export("q35", full, direct, [32, 64])
+
+    # Shrinking an existing export works without repeating --model and matches direct export.
+    shrunk = tmp_path / "shrunk"
+    main(["export", "--source", str(direct / "M64"), "--experts", "32", "--output", str(shrunk)])
+    (summary,) = json.loads(capsys.readouterr().out)
+    assert summary["model"] == "Qwen3.5-35B-A3B" and summary["experts"] == 32
+    assert digest(shrunk / "M32") == digest(direct / "M32")
+
+    # Explicit mismatched --model is still rejected.
+    with pytest.raises(ValueError, match="different model"):
+        export("q4", direct / "M64", tmp_path / "mismatch", [32])
+
+    # Full checkpoints still require --model explicitly.
+    with pytest.raises(SystemExit) as missing_model:
+        main(["export", "--source", str(full), "--experts", "32", "--output", str(tmp_path / "x")])
+    assert missing_model.value.code == 1
+    assert "Supply --model" in capsys.readouterr().err
+
+    # Corrupted manifest/export is still rejected before shrinking.
+    (direct / "M64" / "config.json").write_text("{}\n", encoding="utf-8")
+    with pytest.raises(ValueError):
+        export(None, direct / "M64", tmp_path / "corrupt", [32])
