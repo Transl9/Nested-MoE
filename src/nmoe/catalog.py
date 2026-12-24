@@ -15,7 +15,7 @@ RESULTS = {m["id"]: m for m in json.loads((HERE / "results.json").read_text(enco
 def model_key(value):
     """Accept a model ID, the exact Hub repository, or a legacy checkpoint key."""
     if not isinstance(value, str):
-        raise ValueError("A model ID must be a string.")
+        raise ValueError("A model ID must be a string.")  # noqa: TRY004
     if value in MODELS:
         return value
     for key, spec in MODELS.items():

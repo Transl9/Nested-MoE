@@ -395,6 +395,8 @@ def test_missing_hub_dependencies_report_hub_extra(tmp_path, monkeypatch, capsys
     assert "PyTorch" not in err and "-e " not in err
 
     monkeypatch.setitem(sys.modules, "filelock", None)
-    with pytest.raises(RuntimeError, match=r"python -m pip install '\.\[hub\]'"):
-        with progress_folder(tmp_path / "M80", "q4", COMMIT):
-            pass
+    with (
+        pytest.raises(RuntimeError, match=r"python -m pip install '\.\[hub\]'"),
+        progress_folder(tmp_path / "M80", "q4", COMMIT),
+    ):
+        pass

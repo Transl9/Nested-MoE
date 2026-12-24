@@ -157,13 +157,12 @@ def test_project_kept_rows_uses_parent_weights_and_restores_gate(model, monkeypa
     x = torch.randn(23, weight.shape[1])
     logits = F.linear(x, weight[rows])
     values, slots = logits.softmax(-1).topk(gate.top_k)
-    with pytest.raises(RuntimeError, match="stop comparison"):
-        with project_kept_rows(gate, rows):
-            assert gate.num_experts == len(rows)
-            raw, scores, native = gate(x)
-            torch.testing.assert_close(raw, logits, atol=0, rtol=0)
-            torch.testing.assert_close(native, torch.tensor(rows)[slots])
-            torch.testing.assert_close(scores, values / values.sum(-1, keepdim=True))
-            raise RuntimeError("stop comparison")
+    with pytest.raises(RuntimeError, match="stop comparison"), project_kept_rows(gate, rows):
+        assert gate.num_experts == len(rows)
+        raw, scores, native = gate(x)
+        torch.testing.assert_close(raw, logits, atol=0, rtol=0)
+        torch.testing.assert_close(native, torch.tensor(rows)[slots])
+        torch.testing.assert_close(scores, values / values.sum(-1, keepdim=True))
+        raise RuntimeError("stop comparison")
     assert gate.weight is weight and gate.num_experts == weight.size(0)
     assert not gate._forward_hooks
