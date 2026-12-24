@@ -166,7 +166,34 @@ def test_bad_file_cleanup(tmp_path):
 
 def test_cli(capsys):
     main(["plan", "--model", "q4", "--max-gib", "13", "--per-gpu", "--json"])
-    assert json.loads(capsys.readouterr().out)[0]["experts"] == 80
+    (row,) = json.loads(capsys.readouterr().out)
+    assert row["experts"] == 80
+    assert round(row["weight_saved_pct"], 1) == 39.6
+    assert round(row["score_retained_pct"], 1) == 86.3
+    assert round(row["pretrained_mean9"], 2) == 76.73
+    for argv, expected in [
+        (
+            ["plan", "--model", "Qwen3.5-35B-A3B", "--experts", "128"],
+            ["Full weights: 65.39 GiB | Pretrained mean9: 73.11", "128", "35.37", "45.9", "70.97", "97.1", "yes"],
+        ),
+        (
+            ["plan", "--model", "Qwen3.5-35B-A3B", "--experts", "77"],
+            ["Full weights: 65.39 GiB | Pretrained mean9: 73.11", "77", "23.41", "64.2", "—", "no"],
+        ),
+        (
+            ["plan", "--model", "Qwen4-35B-A3B", "--experts", "80"],
+            ["Full weights: 104.24 GiB | Pretrained mean9: 76.73", "80", "62.97", "39.6", "66.20", "86.3", "no", "12.94"],
+        ),
+        (
+            ["plan", "--model", "Qwen4-35B-A3B", "--experts", "77"],
+            ["Full weights: 104.24 GiB | Pretrained mean9: 76.73", "77", "62.26", "40.3", "—", "no"],
+        ),
+    ]:
+        main(argv)
+        out = capsys.readouterr().out
+        assert "┌" in out and "└" in out
+        for token in expected:
+            assert token in out
     with pytest.raises(SystemExit) as e:
         main(["export", "--model", "q4", "--source", "missing", "--experts", "40"])
     assert e.value.code == 2

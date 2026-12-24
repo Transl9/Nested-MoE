@@ -32,15 +32,26 @@ def test_planner_reports_only_measured_scores():
     assert len(scores) == 71
     for key, model in MODELS.items():
         full = tensor_bytes(key, model["experts"])
+        teacher = RESULTS[key]["teacher"]
         counts = range(min(model["widths"]), model["experts"] + 1)
         for item in plan(key, counts):
+            saved = 100 * (full - item["tensor_bytes"]) / full
+            assert item["pretrained_mean9"] == teacher
+            assert abs(item["weight_saved_pct"] - saved) < 1e-12
             measured = scores.get((key, item["experts"]))
             if measured is None:
-                assert item["mean"] is None and item["load_gib_per_gpu"] is None
+                assert (
+                    item["mean"] is None
+                    and item["score_retained_pct"] is None
+                    and item["load_gib_per_gpu"] is None
+                )
                 continue
-            saved = 100 * (1 - item["tensor_bytes"] / full)
+            retained = 100 * item["mean"] / teacher
+            assert abs(item["score_retained_pct"] - retained) < 1e-12
             assert measured["weight_saved_pct"] == f"{saved:.1f}"
             assert measured["mean9"] == f"{item['mean']:.2f}"
+            assert measured["score_retained_pct"] == f"{retained:.1f}"
+            assert measured["pretrained_mean9"] == f"{teacher:.2f}"
             assert measured["weight_gib"] == f"{item['weight_gib']:.2f}"
             assert item["load_gib_per_gpu"] == (loads[item["experts"]] if key == "q4" else None)
             assert measured["sampled_in_training"] == str(item["sampled_width"])

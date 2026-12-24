@@ -5,7 +5,7 @@ import json
 import sys
 
 from .arguments import add_model
-from .catalog import MODELS, model_id, plan
+from .catalog import MODELS, get_model, model_id, plan, tensor_bytes
 from .export import export, verify
 
 
@@ -95,8 +95,46 @@ def parser():
     return root
 
 
-def _number(value, decimals=2):
-    return "—" if value is None else f"{value:.{decimals}f}"
+def _supports_unicode():
+    encoding = sys.stdout.encoding or "utf-8"
+    try:
+        "┌─┬┐│├┼┤└┴┘—".encode(encoding)
+        return True
+    except (LookupError, UnicodeEncodeError):
+        return False
+
+
+def _number(value, decimals=2, *, missing="—"):
+    return missing if value is None else f"{value:.{decimals}f}"
+
+
+def _table(headers, rows, *, unicode_box=True):
+    widths = [
+        max(len(title), *(len(row[i]) for row in rows)) for i, title in enumerate(headers)
+    ]
+    tl, hz, tm, tr, vt, ml, mm, mr, bl, bm, br = (
+        "┌─┬┐│├┼┤└┴┘" if unicode_box else "+-++|++++++"
+    )
+
+    def border(left, mid, right):
+        return left + mid.join(hz * (w + 2) for w in widths) + right
+
+    def line(cells):
+        return (
+            vt
+            + vt.join(f" {cell:>{w}} " for cell, w in zip(cells, widths, strict=True))
+            + vt
+        )
+
+    return "\n".join(
+        [
+            border(tl, tm, tr),
+            line(headers),
+            border(ml, mm, mr),
+            *(line(row) for row in rows),
+            border(bl, bm, br),
+        ]
+    )
 
 
 def _progress(count, index, total):
@@ -141,19 +179,35 @@ def main(argv=None):
             if args.json:
                 print(json.dumps(rows, indent=2))
                 return
+            full_gib = tensor_bytes(args.model, get_model(args.model)["experts"]) / 2**30
+            teacher = rows[0]["pretrained_mean9"]
             print(model_id(args.model))
+            print(f"Full weights: {full_gib:.2f} GiB | Pretrained mean9: {teacher:.2f}")
+            unicode_box = _supports_unicode()
+            dash = "—" if unicode_box else "-"
             is_q4 = args.model == "q4"
-            print(
-                "Experts   Sampled    Weights (GiB)    Mean / 9"
-                + ("    Load/GPU (GiB)" if is_q4 else "")
-            )
-            for row in rows:
-                sampled = "yes" if row["sampled_width"] else "no"
-                print(
-                    f"{row['experts']:7}   {sampled:>7}    {_number(row['weight_gib']):>13}    "
-                    f"{_number(row['mean']):>8}"
-                    + (f"    {_number(row['load_gib_per_gpu']):>14}" if is_q4 else "")
-                )
+            headers = [
+                "Experts",
+                "Weights (GiB)",
+                "Saved (%)",
+                "Mean9",
+                "Retained (%)",
+                "Sampled",
+                *(["Load/GPU (GiB)"] if is_q4 else []),
+            ]
+            body = [
+                [
+                    str(row["experts"]),
+                    _number(row["weight_gib"], missing=dash),
+                    _number(row["weight_saved_pct"], 1, missing=dash),
+                    _number(row["mean"], missing=dash),
+                    _number(row["score_retained_pct"], 1, missing=dash),
+                    "yes" if row["sampled_width"] else "no",
+                    *([_number(row["load_gib_per_gpu"], missing=dash)] if is_q4 else []),
+                ]
+                for row in rows
+            ]
+            print(_table(headers, body, unicode_box=unicode_box))
             if is_q4:
                 print(
                     "Load/GPU: BF16, TP=2, CPU n-gram table. Excludes KV cache, activations and graphs."

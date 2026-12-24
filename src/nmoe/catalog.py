@@ -79,7 +79,8 @@ def plan(model, experts=None, *, max_gib=None, per_gpu=False, any_count=False):
     """Look up scores and compute exact tensor payloads. Never interpolate scores."""
     model = model_key(model)
     spec = get_model(model)
-    measured = {r["b"]: r for r in RESULTS[model]["rows"]}
+    record = RESULTS[model]
+    measured = {r["b"]: r for r in record["rows"]}
     if per_gpu and model != "q4":
         raise ValueError("Per-GPU load measurements are available for Qwen4-35B-A3B only.")
     if any_count and (max_gib is None or per_gpu):
@@ -103,20 +104,26 @@ def plan(model, experts=None, *, max_gib=None, per_gpu=False, any_count=False):
         if not choices:
             raise ValueError("No supported choice fits that limit.")
         experts = [max(choices)]
+    full_bytes = tensor_bytes(model, spec["experts"])
+    teacher = record["teacher"]
     widths = sorted(measured) if experts is None else check_widths(model, experts)
     rows = []
     for count in widths:
         row = measured.get(count, {})
         size = tensor_bytes(model, count)
+        mean = row.get("y")
         rows.append(
             {
                 "experts": count,
                 "sampled_width": count in spec["widths"],
                 "weight_gib": size / 2**30,
+                "weight_saved_pct": 100 * (full_bytes - size) / full_bytes,
                 "tensor_bytes": size,
                 "download_bytes": spec["download_bytes"],
                 "largest_shard_bytes": spec["largest_shard_bytes"],
-                "mean": row.get("y"),
+                "mean": mean,
+                "score_retained_pct": None if mean is None else 100 * mean / teacher,
+                "pretrained_mean9": teacher,
                 "load_gib_per_gpu": row.get("gpu"),
             }
         )
